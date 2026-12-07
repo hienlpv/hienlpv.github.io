@@ -12,8 +12,8 @@ const withStatus = (content, app, status) => {
   return copy;
 };
 const esc = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-// The card of one app, cut out of a page (the page writes "&" as "&amp;").
-const card = (html, name) => html.split("<article").slice(1).find((part) => part.includes(esc(name))) ?? "";
+// The section of one app, cut out of a page (the page writes "&" as "&amp;").
+const card = (html, name) => html.split('<section class="app"').slice(1).find((part) => part.includes(esc(name))) ?? "";
 const decodeMail = (card) => {
   const href = card.match(/href="mailto:([^"]+)"/)?.[1].replace(/&amp;/g, "&") ?? "";
   const url = new URL(`mailto:${href}`);
@@ -27,33 +27,34 @@ test("each app card shows the name, the description, two pictures and the privac
     for (const app of Object.values(content.apps)) {
       const c = card(html, app.name);
       assert.ok(c.includes(esc(app.description[lang])), `${lang} ${app.name} description`);
-      assert.equal((c.match(/<img /g) ?? []).length, 2, `${lang} ${app.name} has two pictures`);
+      assert.equal((c.match(/<img class="shot"/g) ?? []).length, 2, `${lang} ${app.name} has two screens`);
+      assert.ok(c.includes(app.icon), `${lang} ${app.name} shows its icon`);
       assert.match(c, /class="[^"]*\bprivacy\b[^"]*"/, `${lang} ${app.name} has a privacy link`);
     }
   }
 });
 
-test("pictures say their size, are described in the page's language and load lazily", () => {
+test("pictures say their size; screens are described in the page's language and load lazily, icons are named by the text beside them", () => {
   const content = loadContent();
   for (const { lang } of OUTPUTS) {
     for (const m of render(content, lang).matchAll(/<img [^>]*>/g)) {
       const tag = m[0];
-      // The avatar is a 240 px square with no description: the handle beside it names it.
-      if (tag.includes('class="avatar"')) {
+      const cls = tag.match(/class="([^"]+)"/)?.[1];
+      if (cls === "avatar") {
         assert.match(tag, /width="240"/);
         assert.match(tag, /alt=""/);
-        continue;
-      }
-      assert.match(tag, /width="540"/);
-      assert.match(tag, /height="1140"/);
-      // The two pictures on the first screen repeat the cards below: shown at once and hidden from screen readers.
-      if (tag.includes('class="hero-shot"')) {
+      } else if (cls === "tile-icon" || cls === "app-icon") {
+        // The label or the heading beside an icon names it, so the picture says nothing twice.
+        assert.match(tag, /width="512"/);
+        assert.match(tag, /height="512"/);
         assert.match(tag, /alt=""/);
-        assert.doesNotMatch(tag, /loading=/);
-        continue;
+      } else {
+        assert.equal(cls, "shot", `unknown picture ${tag}`);
+        assert.match(tag, /width="540"/);
+        assert.match(tag, /height="1140"/);
+        assert.match(tag, /loading="lazy"/);
+        assert.match(tag, /alt="[^"]{20,}"/);
       }
-      assert.match(tag, /loading="lazy"/);
-      assert.match(tag, /alt="[^"]{20,}"/);
     }
   }
   // The Vietnamese page describes the pictures in Vietnamese, the English page in English.

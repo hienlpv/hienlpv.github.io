@@ -34,7 +34,10 @@
           "path": "nanoremote/privacy/vi/",
           "lang": "vi"
         }
-      }
+      },
+      "short": "Nano Remote",
+      "accent": "#ffb020",
+      "icon": "assets/img/icon-nanoremote.jpg"
     },
     "plopsy": {
       "name": "Plopsy: Drop & Merge Animals",
@@ -54,7 +57,10 @@
           "path": "plopsy/privacy/",
           "lang": "en"
         }
-      }
+      },
+      "short": "Plopsy",
+      "accent": "#f58fae",
+      "icon": "assets/img/icon-plopsy.jpg"
     }
   },
   "shots": {
@@ -106,10 +112,10 @@
     ]
   },
   "en": {
-    "title": "hienlpv — Android apps and small projects",
+    "title": "hienlpv — I make small apps",
     "description": "Android apps by hienlpv: Nano Remote, a remote for Android TV, and Plopsy, a cosy drop-and-merge game.",
-    "og_image_alt": "hienlpv, Android apps and small projects, with screens of Nano Remote and Plopsy.",
-    "tagline": "Nano Remote turns your phone into a TV remote. Plopsy is a cosy drop-and-merge game.",
+    "og_image_alt": "hienlpv, I make small apps: the icons of Nano Remote and Plopsy on a home screen of empty slots.",
+    "tagline": "Each one below: what it does, and how to try it.",
     "switch_label": "Tiếng Việt",
     "switch_title": "Đọc bằng tiếng Việt",
     "email_label": "Email",
@@ -124,13 +130,17 @@
     "privacy_link": "Privacy policy",
     "policy_note_other_language": "(English)",
     "footer": "© 2026 hienlpv",
-    "headline": "Android apps and small projects"
+    "headline": {
+      "before": "I make ",
+      "small": "small",
+      "after": " apps."
+    }
   },
   "vi": {
-    "title": "hienlpv — Ứng dụng Android và các dự án nhỏ",
+    "title": "hienlpv — Mình làm các ứng dụng nhỏ",
     "description": "Ứng dụng Android của hienlpv: Nano Remote, điều khiển cho Android TV, và Plopsy, trò xếp hình êm dịu.",
-    "og_image_alt": "hienlpv, ứng dụng Android và các dự án nhỏ, cùng màn hình của Nano Remote và Plopsy.",
-    "tagline": "Nano Remote biến điện thoại thành điều khiển TV. Plopsy là trò xếp hình êm dịu.",
+    "og_image_alt": "hienlpv, mình làm các ứng dụng nhỏ: biểu tượng Nano Remote và Plopsy trên màn hình chính còn nhiều ô trống.",
+    "tagline": "Mỗi ứng dụng ở bên dưới: nó làm gì và thử bằng cách nào.",
     "switch_label": "English",
     "switch_title": "Read in English",
     "email_label": "Email",
@@ -145,6 +155,10 @@
     "privacy_link": "Chính sách quyền riêng tư",
     "policy_note_other_language": "(tiếng Anh)",
     "footer": "© 2026 hienlpv",
-    "headline": "Ứng dụng Android và các dự án nhỏ"
+    "headline": {
+      "before": "Mình làm các ứng dụng ",
+      "small": "nhỏ",
+      "after": "."
+    }
   }
 }

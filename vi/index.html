@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hienlpv — Ứng dụng Android và các dự án nhỏ</title>
+<title>hienlpv — Mình làm các ứng dụng nhỏ</title>
 <meta name="description" content="Ứng dụng Android của hienlpv: Nano Remote, điều khiển cho Android TV, và Plopsy, trò xếp hình êm dịu.">
 <link rel="canonical" href="https://hienlpv.github.io/vi/">
 <link rel="alternate" hreflang="en" href="https://hienlpv.github.io/">
@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://hienlpv.github.io/">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="hienlpv — Ứng dụng Android và các dự án nhỏ">
+<meta property="og:title" content="hienlpv — Mình làm các ứng dụng nhỏ">
 <meta property="og:description" content="Ứng dụng Android của hienlpv: Nano Remote, điều khiển cho Android TV, và Plopsy, trò xếp hình êm dịu.">
 <meta property="og:url" content="https://hienlpv.github.io/vi/">
 <meta property="og:locale" content="vi_VN">
@@ -19,15 +19,17 @@
 <meta property="og:image" content="https://hienlpv.github.io/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="hienlpv, ứng dụng Android và các dự án nhỏ, cùng màn hình của Nano Remote và Plopsy.">
+<meta property="og:image:alt" content="hienlpv, mình làm các ứng dụng nhỏ: biểu tượng Nano Remote và Plopsy trên màn hình chính còn nhiều ô trống.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body>
-<header class="wrap">
+<header class="top-band">
+<div class="wrap">
 <div class="top"><a class="link" href="../" hreflang="en" lang="en" title="Read in English">English</a></div>
 <div class="hero">
+<div class="hero-text">
 <div class="who">
 <img class="avatar" src="../assets/img/avatar.jpg" width="240" height="240" alt="">
 <div>
@@ -35,51 +37,64 @@
 <p class="muted">FE Developer</p>
 </div>
 </div>
-<h1>Ứng dụng Android và các dự án nhỏ</h1>
-<p class="muted">Nano Remote biến điện thoại thành điều khiển TV. Plopsy là trò xếp hình êm dịu.</p>
-<nav class="jump" aria-label="Ứng dụng">
-<a class="jump-link" href="#nanoremote" data-app="nanoremote">Nano Remote for Android TV</a>
-<a class="jump-link" href="#plopsy" data-app="plopsy">Plopsy: Drop &amp; Merge Animals</a>
-</nav>
+<h1>Mình làm các ứng dụng <span class="small">nhỏ</span>.</h1>
+<p class="muted">Mỗi ứng dụng ở bên dưới: nó làm gì và thử bằng cách nào.</p>
 <div class="contact">
 <a class="icon-link" href="mailto:hienlpv@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg></a>
 <a class="icon-link" href="https://github.com/hienlpv" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.921.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
 </div>
-<div class="hero-shots" aria-hidden="true">
-<img class="hero-shot" src="../assets/img/nanoremote-remote-vi.webp" width="540" height="1140" alt="">
-<img class="hero-shot" src="../assets/img/plopsy-play.webp" width="540" height="1140" alt="">
+</div>
+<nav class="launcher" aria-label="Ứng dụng">
+<span class="tile empty" aria-hidden="true" style="--i:0"></span>
+<span class="tile empty" aria-hidden="true" style="--i:1"></span>
+<span class="tile empty" aria-hidden="true" style="--i:2"></span>
+<span class="tile empty" aria-hidden="true" style="--i:3"></span>
+<span class="tile empty" aria-hidden="true" style="--i:4"></span>
+<a class="tile" href="#nanoremote" data-app="nanoremote" style="--i:5;--accent:#ffb020"><img class="tile-icon" src="../assets/img/icon-nanoremote.jpg" width="512" height="512" alt=""><span class="tile-name">Nano Remote</span></a>
+<a class="tile" href="#plopsy" data-app="plopsy" style="--i:6;--accent:#f58fae"><img class="tile-icon" src="../assets/img/icon-plopsy.jpg" width="512" height="512" alt=""><span class="tile-name">Plopsy</span></a>
+<span class="tile empty" aria-hidden="true" style="--i:7"></span>
+<span class="tile empty" aria-hidden="true" style="--i:8"></span>
+<span class="tile empty" aria-hidden="true" style="--i:9"></span>
+<span class="tile empty" aria-hidden="true" style="--i:10"></span>
+<span class="tile empty" aria-hidden="true" style="--i:11"></span>
+</nav>
 </div>
 </div>
 </header>
 <main>
-<section class="band wrap">
-<h2 class="band-title">Ứng dụng</h2>
-<div class="cards">
-<article class="card" id="nanoremote" data-app="nanoremote">
-<h3>Nano Remote for Android TV</h3>
+<section class="app" id="nanoremote" data-app="nanoremote" style="--accent:#ffb020">
+<div class="wrap app-grid">
+<div class="app-copy">
+<img class="app-icon" src="../assets/img/icon-nanoremote.jpg" width="512" height="512" alt="" loading="lazy">
+<h2>Nano Remote for Android TV</h2>
 <p>Biến điện thoại thành điều khiển cho Android TV và Google TV: vòng điều hướng, âm lượng, nguồn, giọng nói và các ứng dụng bạn hay mở.</p>
-<div class="shots">
-<img class="shot" src="../assets/img/nanoremote-remote-vi.webp" width="540" height="1140" alt="Nano Remote trên điện thoại: vòng điều hướng với nút OK lớn, các phím quay lại, màn hình chính, nguồn, micro và thanh âm lượng." loading="lazy">
-<img class="shot" src="../assets/img/nanoremote-apps-vi.webp" width="540" height="1140" alt="Thẻ Apps của Nano Remote: lưới các ứng dụng xem phim để mở trên TV." loading="lazy">
-</div>
 <div class="actions">
 <a class="button" href="mailto:hienlpv@gmail.com?subject=Xin%20tham%20gia%20th%E1%BB%AD%20Nano%20Remote&amp;body=Xin%20ch%C3%A0o%2C%0A%0AM%C3%ACnh%20mu%E1%BB%91n%20tham%20gia%20th%E1%BB%AD%20Nano%20Remote.%0A%0AEmail%20t%C3%A0i%20kho%E1%BA%A3n%20Google%20m%C3%ACnh%20d%C3%B9ng%20tr%C3%AAn%20Google%20Play%3A%0A">Xin tham gia thử</a>
 <p class="muted">Hoặc viết thư tới <a class="inline" href="mailto:hienlpv@gmail.com">hienlpv@gmail.com</a> bằng email của tài khoản Google bạn dùng.</p>
 </div>
 <p><a class="link privacy" href="../nanoremote/privacy/vi/">Chính sách quyền riêng tư</a></p>
-</article>
-<article class="card" id="plopsy" data-app="plopsy">
-<h3>Plopsy: Drop &amp; Merge Animals</h3>
-<p>Trò xếp hình êm dịu: thả các con vật vào hộp, ghép hai con giống nhau và nhìn chúng lớn dần tới chú Heo.</p>
-<div class="shots">
-<img class="shot" src="../assets/img/plopsy-menu.webp" width="540" height="1140" alt="Menu của Plopsy: căn phòng ban đêm có cửa sổ, nút Play lớn và các con vật đang ngủ trên bàn." loading="lazy">
-<img class="shot" src="../assets/img/plopsy-play.webp" width="540" height="1140" alt="Plopsy trong một ván: các con vật rơi vào hộp, hàng sinh vật nằm trên bàn và ba đồ trợ giúp ở bên dưới." loading="lazy">
 </div>
+<div class="app-shots">
+<img class="shot" src="../assets/img/nanoremote-remote-vi.webp" width="540" height="1140" alt="Nano Remote trên điện thoại: vòng điều hướng với nút OK lớn, các phím quay lại, màn hình chính, nguồn, micro và thanh âm lượng." loading="lazy">
+<img class="shot" src="../assets/img/nanoremote-apps-vi.webp" width="540" height="1140" alt="Thẻ Apps của Nano Remote: lưới các ứng dụng xem phim để mở trên TV." loading="lazy">
+</div>
+</div>
+</section>
+<section class="app" id="plopsy" data-app="plopsy" style="--accent:#f58fae">
+<div class="wrap app-grid">
+<div class="app-copy">
+<img class="app-icon" src="../assets/img/icon-plopsy.jpg" width="512" height="512" alt="" loading="lazy">
+<h2>Plopsy: Drop &amp; Merge Animals</h2>
+<p>Trò xếp hình êm dịu: thả các con vật vào hộp, ghép hai con giống nhau và nhìn chúng lớn dần tới chú Heo.</p>
 <div class="actions">
 <p class="status">Sắp ra mắt</p>
 </div>
 <p><a class="link privacy" href="../plopsy/privacy/">Chính sách quyền riêng tư (tiếng Anh)</a></p>
-</article>
+</div>
+<div class="app-shots">
+<img class="shot" src="../assets/img/plopsy-menu.webp" width="540" height="1140" alt="Menu của Plopsy: căn phòng ban đêm có cửa sổ, nút Play lớn và các con vật đang ngủ trên bàn." loading="lazy">
+<img class="shot" src="../assets/img/plopsy-play.webp" width="540" height="1140" alt="Plopsy trong một ván: các con vật rơi vào hộp, hàng sinh vật nằm trên bàn và ba đồ trợ giúp ở bên dưới." loading="lazy">
+</div>
 </div>
 </section>
 </main>

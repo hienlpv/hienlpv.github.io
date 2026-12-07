@@ -1,22 +1,20 @@
-/* The look of the home pages: one continuous dark page, white actions, surfaces that step up from the canvas,
-   and a colour of its own for each app, used only behind that app's screens.
-   Values follow the Raycast system from awesome-design-md (values only). Tests in site-src/test/look.test.mjs check them. */
+/* The look of the home pages. The subject is "I make small apps", so the first screen is a phone's home screen
+   (the real icons of the apps, and empty slots for the next ones) and every app below gets a section of its own,
+   tinted with its own colour. Tests in site-src/test/look.test.mjs check the values. Neutrals are warm, on purpose:
+   they sit between a TV remote's amber and a game's pink. */
 :root {
-  --canvas: #07080a;
-  --surface: #0d0d0d;
-  --card: #121212;
-  --ink: #f4f4f6;
-  --body: #cdcdcd;
-  --muted: #9c9c9d;
-  --hairline: #242728;
-  --hairline-strong: #3a3d3f;
-  --dark: #0d0d0d;
-  --on-dark: #cdcdcd;
+  --canvas: #0d0c0b;
+  --surface: #161412;
+  --ink: #f6f3ee;
+  --body: #d2cdc5;
+  --muted: #a39d94;
+  --hairline: #2a2623;
+  --hairline-strong: #3d3833;
+  --dark: #090908;
+  --on-dark: #d2cdc5;
   --on-dark-link: #ffffff;
   --button-bg: #ffffff;
-  --button-ink: #07080a;
-  --accent-nanoremote: #57c1ff;
-  --accent-plopsy: #ffc533;
+  --button-ink: #0d0c0b;
   --radius-button: 8px;
   --radius-card: 12px;
   --radius-shot: 16px;
@@ -37,19 +35,20 @@ html {
   -webkit-text-size-adjust: 100%;
   color-scheme: dark;
 }
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 body {
   margin: 0;
-  /* The top of the page carries both app colours, faintly, as one wash across the full width that fades into the canvas. */
-  background:
-    radial-gradient(45% 420px at 15% 0%, rgba(87, 193, 255, 0.16), transparent),
-    radial-gradient(40% 380px at 88% 0%, rgba(255, 197, 51, 0.12), transparent),
-    var(--canvas);
+  background: var(--canvas);
   color: var(--body);
   font: 400 16px/1.6 var(--font);
   font-feature-settings: "calt", "kern", "liga", "ss03";
 }
 .wrap {
-  max-width: 1040px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -62,19 +61,15 @@ h3 {
   margin: 0;
 }
 h1 {
-  font-size: clamp(40px, 11vw, 72px);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  font-size: clamp(44px, 9.5vw, 104px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 h2 {
-  font-size: clamp(26px, 6vw, 40px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-h3 {
-  font-size: 22px;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 p {
   margin: 0;
@@ -85,7 +80,12 @@ a {
 .muted {
   color: var(--muted);
 }
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
 
+/* Buttons step on hover and press on click; a standalone link draws its underline. */
 .button {
   display: inline-flex;
   align-items: center;
@@ -98,9 +98,14 @@ a {
   color: var(--button-ink);
   font-weight: 600;
   text-decoration: none;
+  transition: background-color 0.15s, transform 0.1s;
+}
+.button:hover {
+  background: #e8e8e8;
 }
 .button:active {
-  background: #e8e8e8;
+  background: #d8d8d8;
+  transform: translateY(1px) scale(0.98);
 }
 .link {
   display: inline-flex;
@@ -108,66 +113,17 @@ a {
   min-height: var(--tap);
   min-width: var(--tap);
   font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 12px) / 0 1px no-repeat;
+  transition: background-size 0.2s;
+}
+.link:hover,
+.link:focus-visible {
+  background-size: 100% 1px;
 }
 /* A link inside a sentence stays in the line of text. */
 .inline {
   font-weight: 600;
-}
-:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
-.top {
-  display: flex;
-  justify-content: flex-end;
-  padding-top: 12px;
-}
-.band {
-  padding-top: var(--space-section);
-  padding-bottom: var(--space-section);
-}
-
-/* The first screen belongs to the hero alone; the apps start on the next one. */
-.hero {
-  display: grid;
-  align-content: center;
-  gap: 16px;
-  min-height: calc(100vh - 68px);
-  min-height: calc(100svh - 68px);
-  padding-top: 24px;
-  padding-bottom: 48px;
-}
-.hero h1 {
-  font-size: clamp(40px, 10.5vw, 68px);
-}
-.who {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.avatar {
-  width: 56px;
-  height: 56px;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 50%;
-  background: var(--card);
-}
-.handle {
-  color: var(--ink);
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-.who .muted {
-  font-size: 14px;
-  line-height: 1.3;
-}
-/* Email and GitHub as icons; each is a 44 px target. */
-.contact {
-  display: flex;
-  gap: 12px;
-  margin-top: 8px;
 }
 .icon-link {
   display: inline-flex;
@@ -182,74 +138,138 @@ a {
 }
 .icon-link:hover {
   border-color: var(--body);
-  background: var(--card);
+  background: var(--surface);
 }
 .icon-link:active {
   transform: translateY(1px) scale(0.96);
 }
-/* On a phone the apps start right under the hero; from 860 px the first screen also shows the two apps. */
-.hero-shots {
-  display: none;
+.contact {
+  display: flex;
+  gap: 12px;
+}
+
+/* ---------- The first screen: the hero alone ---------- */
+.top-band {
+  position: relative;
+  overflow: hidden;
+}
+/* Graph paper: a faint grid of dots that fades out downwards, like a workbench. */
+.top-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(rgba(246, 243, 238, 0.14) 1px, transparent 1.5px) 0 0 / 28px 28px;
+  -webkit-mask-image: linear-gradient(#000 25%, transparent 95%);
+  mask-image: linear-gradient(#000 25%, transparent 95%);
+  pointer-events: none;
+}
+.top-band .wrap {
+  position: relative;
+}
+.top {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12px;
+}
+.hero {
+  display: grid;
+  gap: 40px;
+  align-content: center;
+  min-height: calc(100vh - 68px);
+  min-height: calc(100svh - 68px);
+  padding-top: 16px;
+  padding-bottom: 48px;
+}
+.hero-text {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.hero-text > .muted {
+  max-width: 36ch;
+  font-size: 18px;
+}
+/* "small" is set small: the word is the joke and the page's whole subject. */
+.small {
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.avatar {
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  filter: brightness(0.9);
+}
+.handle {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.who .muted {
+  font-size: 16px;
+  line-height: 1.3;
 }
 @media (min-width: 860px) {
   .hero {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    column-gap: 48px;
-    grid-auto-rows: min-content;
-  }
-  .hero > :not(.hero-shots) {
-    grid-column: 1;
-  }
-  .hero-shots {
-    display: grid;
-    grid-column: 2;
-    grid-row: 1 / span 6;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    align-self: center;
-  }
-  .hero-shot {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--hairline-strong);
-    border-radius: var(--radius-shot);
-    background: var(--canvas);
+    column-gap: 40px;
+    align-items: center;
   }
 }
-.jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 16px;
+
+/* The launcher: a phone's home screen. Apps are tiles with their own icon; the other slots wait for the next app. */
+.launcher {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  align-items: start;
+  -webkit-mask-image: radial-gradient(80% 85% at 50% 50%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(80% 85% at 50% 50%, #000 60%, transparent 100%);
 }
-.jump-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-  padding: 0 16px;
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--radius-button);
+.tile {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 8px;
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
-  transition: background-color 0.15s, border-color 0.15s;
+  text-align: center;
+  line-height: 1.2;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.jump-link::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  margin-right: 10px;
-  border-radius: 50%;
-  background: var(--accent);
+.tile-icon {
+  display: block;
+  align-self: start;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 22%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--hairline-strong), 0 18px 36px -14px var(--accent);
 }
-.jump-link:hover {
-  border-color: var(--accent);
-  background: var(--card);
+.tile:hover {
+  transform: translateY(-4px);
 }
-.jump-link:active {
-  transform: translateY(1px);
+.tile.empty {
+  aspect-ratio: 1;
+  /* the label's height, so empty slots line up with the tiles beside them */
+  margin-bottom: 30px;
+  border: 1px solid var(--hairline);
+  border-radius: 22%;
+  background: var(--surface);
 }
+
 /* The hero comes in once, on load. Under reduced motion nothing moves and nothing stays hidden. */
 @keyframes enter {
   from {
@@ -257,25 +277,72 @@ a {
     transform: translateY(12px);
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .hero > * {
-    animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .hero > :nth-child(2) {
-    animation-delay: 0.08s;
-  }
-  .hero > :nth-child(3) {
-    animation-delay: 0.16s;
-  }
-  .hero > :nth-child(4) {
-    animation-delay: 0.24s;
-  }
-  .hero > :nth-child(5) {
-    animation-delay: 0.32s;
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
   }
 }
-.hero > .muted {
-  max-width: 36ch;
+@media (prefers-reduced-motion: no-preference) {
+  .hero-text > * {
+    animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-text > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .hero-text > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .hero-text > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .tile {
+    animation: pop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    animation-delay: calc(0.25s + var(--i) * 45ms);
+  }
+}
+
+/* ---------- One section per app ---------- */
+.app {
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--space-section);
+  border-top: 1px solid var(--hairline);
+  /* The app's own colour, in two layers: a glow where its screens rise and a tint that grows towards the bottom edge.
+     Without colour-mix the section is the plain canvas. */
+  background: var(--canvas);
+  --glow-x: 76%;
+}
+@supports (background: color-mix(in srgb, red 10%, blue)) {
+  .app {
+    background:
+      radial-gradient(60% 70% at var(--glow-x) 100%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 72%),
+      linear-gradient(180deg, var(--canvas), color-mix(in srgb, var(--accent) 12%, var(--canvas)));
+  }
+}
+.app:nth-of-type(even) {
+  --glow-x: 24%;
+}
+.app-grid {
+  display: grid;
+  gap: 40px;
+  align-items: end;
+}
+.app-copy {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.app-icon {
+  display: block;
+  width: 72px;
+  height: 72px;
+  border-radius: 22%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--hairline-strong), 0 16px 36px -12px var(--accent);
+}
+.app-copy > p:not(.status) {
+  max-width: 44ch;
   font-size: 18px;
 }
 .actions {
@@ -285,97 +352,24 @@ a {
   align-items: center;
   margin-top: 8px;
 }
-.band-title {
-  margin-bottom: 32px;
-}
-
-.cards {
-  display: grid;
-  gap: 20px;
-  grid-template-columns: 1fr;
-}
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 24px;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-card);
-  background: var(--card);
-  scroll-margin-top: 24px;
-}
-.card .actions {
-  margin-top: auto;
-}
-/* An app is one wide block: its words on one side, its screens on the other, the same height on both. */
-.cards > .card {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-content: start;
-}
-@media (min-width: 860px) {
-  .cards > .card {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: 48px;
-    padding: 40px;
-  }
-  .cards > .card > .shots {
-    grid-column: 2;
-    grid-row: 1 / span 5;
-  }
-  .cards > .card > :not(.shots) {
-    grid-column: 1;
-  }
-  .cards > .card > h3 {
-    font-size: 32px;
-    letter-spacing: -0.02em;
-  }
-  .cards > .card > .actions {
-    align-self: end;
-  }
-}
 .status {
   display: inline-block;
-  align-self: flex-start;
-  padding: 2px 10px;
+  padding: 4px 12px;
   border: 1px solid var(--hairline-strong);
   border-radius: 16px;
-  color: var(--muted);
-  font-size: 14px;
+  color: var(--body);
   font-weight: 600;
 }
-
-/* Each app's colour: a glow behind its screens and a dot in front of its name. */
-[data-app="nanoremote"] {
-  --accent: var(--accent-nanoremote);
-  --glow: rgba(87, 193, 255, 0.4);
+.app-copy .privacy {
+  color: var(--muted);
 }
-[data-app="plopsy"] {
-  --accent: var(--accent-plopsy);
-  --glow: rgba(255, 197, 51, 0.34);
-}
-[data-app] h3::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-  vertical-align: 2px;
-}
-.shots {
+/* The screens rise from the section's bottom edge and are cut by it; both start at the same height. */
+.app-shots {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 16px;
   align-items: start;
-  padding: 36px 36px 28px;
-  border-radius: var(--radius-card);
-  background:
-    radial-gradient(90% 75% at 50% 50%, var(--glow), transparent 80%),
-    var(--canvas);
-}
-.shots {
+  max-height: 300px;
   overflow: hidden;
 }
 .shot {
@@ -383,63 +377,59 @@ a {
   width: 100%;
   height: auto;
   border: 1px solid var(--hairline-strong);
-  border-radius: var(--radius-shot);
+  border-bottom: 0;
+  border-radius: var(--radius-shot) var(--radius-shot) 0 0;
   background: var(--canvas);
   transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 /* Hover answers the pointer: the screens grow a little inside their frame. */
-.shots:hover .shot {
+.app-shots:hover .shot {
   transform: scale(1.02);
 }
-
-/* Buttons step on hover and press on click; a standalone link draws its underline. */
-.button {
-  transition: background-color 0.15s, transform 0.1s;
-}
-.button:hover {
-  background: #e8e8e8;
-}
-.button:active {
-  background: #d8d8d8;
-  transform: translateY(1px) scale(0.98);
-}
-.link {
-  text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 12px) / 0 1px no-repeat;
-  transition: background-size 0.2s;
-}
-.link:hover,
-.link:focus-visible {
-  background-size: 100% 1px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .shot,
-  .button,
-  .link,
-  .jump-link,
-  .icon-link {
-    transition: none;
+@media (min-width: 860px) {
+  .app-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 64px;
   }
-  .shots:hover .shot {
-    transform: none;
+  .app-copy {
+    align-self: center;
+    padding-bottom: var(--space-section);
+  }
+  .app:nth-of-type(even) .app-grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+  .app:nth-of-type(even) .app-shots {
+    order: -1;
+  }
+  .app-shots {
+    max-height: 460px;
   }
 }
 
 .footer {
-  padding: 48px 0;
+  padding: 40px 0;
   border-top: 1px solid var(--hairline);
   background: var(--dark);
   color: var(--on-dark);
-}
-.footer a {
-  color: var(--on-dark-link);
-}
-.footer :focus-visible {
-  outline-color: var(--on-dark-link);
 }
 .footer .row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 24px;
   align-items: center;
+  justify-content: space-between;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot,
+  .button,
+  .link,
+  .icon-link,
+  .tile {
+    transition: none;
+  }
+  .app-shots:hover .shot,
+  .tile:hover {
+    transform: none;
+  }
 }

@@ -93,9 +93,9 @@ test("the home page no longer links or describes CCA-F, and the CCA-F page stays
   assert.ok(existsSync(join(REPO, "cca-f/index.html")), "the CCA-F page must stay where it is");
 });
 
-test("the page order is the agreed one: header, apps, footer; there is no privacy section", () => {
+test("the page order is the agreed one: header, one section per app, footer; there is no privacy section", () => {
   const html = render(loadContent(), "en");
-  const order = ["<header", 'class="cards">', "<footer"].map((marker) => html.indexOf(marker));
+  const order = ["<header", '<section class="app"', "<footer"].map((marker) => html.indexOf(marker));
   assert.ok(order.every((i) => i >= 0), `a part is missing: ${order}`);
   assert.deepEqual([...order].sort((a, b) => a - b), order, "the parts are out of order");
 });

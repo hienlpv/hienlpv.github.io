@@ -27,29 +27,38 @@ const contrast = (a, b) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-test("the palette is the agreed one: a dark page, white actions, surfaces that step up, one colour per app", () => {
+test("the palette is the agreed one: a warm dark page, white actions, surfaces that step up", () => {
   const t = tokens();
-  assert.equal(t.canvas, "#07080a");
-  assert.equal(t.surface, "#0d0d0d");
-  assert.equal(t.card, "#121212");
+  assert.equal(t.canvas, "#0d0c0b");
+  assert.equal(t.surface, "#161412");
   assert.equal(t["button-bg"], "#ffffff");
-  assert.equal(t.ink, "#f4f4f6");
-  assert.equal(t.body, "#cdcdcd");
-  assert.equal(t.muted, "#9c9c9d");
-  assert.equal(t.hairline, "#242728");
-  assert.equal(t.dark, "#0d0d0d");
-  assert.equal(t["accent-nanoremote"], "#57c1ff");
-  assert.equal(t["accent-plopsy"], "#ffc533");
+  assert.equal(t.ink, "#f6f3ee");
+  assert.equal(t.body, "#d2cdc5");
+  assert.equal(t.muted, "#a39d94");
+  assert.equal(t.hairline, "#2a2623");
+  assert.equal(t.dark, "#090908");
 });
 
-test("each app has its own colour, and no colour is used on text or buttons", () => {
-  for (const id of ["nanoremote", "plopsy"]) {
-    assert.match(css, new RegExp(`\\[data-app="${id}"\\]\\s*\\{[^}]*--accent:\\s*var\\(--accent-${id}\\)`), `${id} accent`);
+test("each app brings its own colour from content.json; the colour tints the ground and never colours text or buttons", () => {
+  const content = loadContent();
+  for (const [id, app] of Object.entries(content.apps)) {
+    assert.match(app.accent, /^#[0-9a-f]{6}$/i, `${id} accent`);
+    for (const { lang } of OUTPUTS) {
+      assert.ok(render(content, lang).includes(`id="${id}" data-app="${id}" style="--accent:${app.accent}"`), `${lang} ${id} section`);
+    }
   }
   assert.doesNotMatch(css, /(?<![-\w])color\s*:\s*var\(--accent/, "an accent colour is used as a text colour");
   const rule = (selector) => css.match(new RegExp(`${selector.replace(".", "\\.")}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
   assert.doesNotMatch(rule(".button"), /accent/);
+  assert.match(css, /@supports \(background: color-mix/, "the tint needs a plain fallback");
 });
+
+// A hex colour mixed with another, as CSS color-mix in sRGB does: share of the first, rest of the second.
+const mix = (first, second, share) => {
+  const n = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const [x, y] = [n(first), n(second)];
+  return "#" + x.map((v, i) => Math.round(v * share + y[i] * (1 - share)).toString(16).padStart(2, "0")).join("");
+};
 
 test("every pair of text and background the page uses has a contrast of at least 4.5 : 1", () => {
   const t = tokens();
@@ -57,9 +66,9 @@ test("every pair of text and background the page uses has a contrast of at least
     ["ink", "canvas"],
     ["body", "canvas"],
     ["muted", "canvas"],
-    ["ink", "card"],
-    ["body", "card"],
-    ["muted", "card"],
+    ["ink", "surface"],
+    ["body", "surface"],
+    ["muted", "surface"],
     ["button-ink", "button-bg"],
     ["on-dark", "dark"],
     ["on-dark-link", "dark"],
@@ -67,6 +76,13 @@ test("every pair of text and background the page uses has a contrast of at least
   for (const [text, background] of pairs) {
     const ratio = contrast(t[text], t[background]);
     assert.ok(ratio >= 4.5, `${text} on ${background} is only ${ratio.toFixed(2)} : 1`);
+  }
+  // The text of an app section sits on the canvas tinted by that app (12 % at the bottom): check every app's colour.
+  for (const [id, app] of Object.entries(loadContent().apps)) {
+    const ground = mix(app.accent, t.canvas, 0.12);
+    for (const text of ["ink", "body", "muted"]) {
+      assert.ok(contrast(t[text], ground) >= 4.5, `${text} on the ${id} ground ${ground} is too faint`);
+    }
   }
 });
 

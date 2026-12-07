@@ -30,13 +30,25 @@ const escapeHtml = (text) =>
 //   join         the Google Play test link   get-it        the Google Play store page
 export const STATUSES = ["coming-soon", "request-join", "join", "get-it"];
 
-function renderCard(content, id, lang, up) {
-  const app = content.apps[id];
-  const page = content[lang];
-  const e = escapeHtml;
+// The launcher in the hero is a grid of slots. Apps take slots from the middle outwards, so a new app in content.json
+// lights the next slot by itself and the empty ones stay as they are.
+export const SLOTS = 12;
+export const SLOT_ORDER = [5, 6, 9, 10, 4, 7, 8, 11, 1, 2, 0, 3];
+
+const HEX = /^#[0-9a-f]{6}$/i;
+function checkApp(app) {
   if (!STATUSES.includes(app.status)) {
     throw new Error(`Unknown status "${app.status}" for ${app.name}: expected one of ${STATUSES.join(", ")}`);
   }
+  if (!HEX.test(app.accent ?? "")) throw new Error(`${app.name} needs an accent colour such as #ffb020`);
+}
+
+// One app, one section: its icon and words on one side, its screens rising from the bottom edge on the other.
+function renderApp(content, id, lang, up) {
+  const app = content.apps[id];
+  const page = content[lang];
+  const e = escapeHtml;
+  checkApp(app);
   const shots = content.shots[id]
     .map((shot) => {
       const file = typeof shot.file === "string" ? shot.file : shot.file[lang];
@@ -61,17 +73,40 @@ function renderCard(content, id, lang, up) {
   }
   const policy = app.privacy[lang];
   const note = policy.lang === lang ? "" : ` ${e(page.policy_note_other_language)}`;
-  return `<article class="card" id="${id}" data-app="${id}">
-<h3>${e(app.name)}</h3>
+  return `<section class="app" id="${id}" data-app="${id}" style="--accent:${app.accent}">
+<div class="wrap app-grid">
+<div class="app-copy">
+<img class="app-icon" src="${up}${app.icon}" width="512" height="512" alt="" loading="lazy">
+<h2>${e(app.name)}</h2>
 <p>${e(app.description[lang])}</p>
-<div class="shots">
-${shots}
-</div>
 <div class="actions">
 ${actions}
 </div>
 <p><a class="link privacy" href="${up}${policy.path}">${e(page.privacy_link)}${note}</a></p>
-</article>`;
+</div>
+<div class="app-shots">
+${shots}
+</div>
+</div>
+</section>`;
+}
+
+// The hero's launcher: every app is a tile with its real icon, the rest are empty slots, like a phone's home screen.
+function renderLauncher(content, lang, up) {
+  const e = escapeHtml;
+  const ids = Object.keys(content.apps);
+  if (ids.length > SLOTS) throw new Error(`The launcher has ${SLOTS} slots and content.json has ${ids.length} apps`);
+  const tiles = Array.from({ length: SLOTS }, (_, slot) => {
+    const index = SLOT_ORDER.indexOf(slot);
+    const id = ids[index];
+    const style = `style="--i:${slot}"`;
+    if (!id) return `<span class="tile empty" aria-hidden="true" ${style}></span>`;
+    const app = content.apps[id];
+    return `<a class="tile" href="#${id}" data-app="${id}" style="--i:${slot};--accent:${app.accent}"><img class="tile-icon" src="${up}${app.icon}" width="512" height="512" alt=""><span class="tile-name">${e(app.short)}</span></a>`;
+  });
+  return `<nav class="launcher" aria-label="${e(content[lang].apps_title)}">
+${tiles.join("\n")}
+</nav>`;
 }
 
 // Drawn on a 24-unit grid. The GitHub mark is the one from Simple Icons (CC0).
@@ -91,21 +126,16 @@ export function render(content, lang) {
   const up = "../".repeat(here.file.split("/").length - 1);
   const e = escapeHtml;
   const apps = Object.keys(content.apps)
-    .map((id) => renderCard(content, id, lang, up))
+    .map((id) => renderApp(content, id, lang, up))
     .join("\n");
   // Email and GitHub are icons with a name for screen readers; the same row sits in the hero and in the footer.
   const contact = `<div class="contact">
 <a class="icon-link" href="mailto:${e(content.site.email)}" aria-label="${e(page.email_label)}" title="${e(page.email_label)}">${ICONS.mail}</a>
 <a class="icon-link" href="${e(content.site.github)}" aria-label="${e(page.github_label)}" title="${e(page.github_label)}">${ICONS.github}</a>
 </div>`;
-  // The first screen shows the real thing: one screen of each app, the same two that the cards show again below.
-  // They repeat pictures that have their own alt text below, so here they are decorative.
-  const heroShot = (id, index) => {
-    const shot = content.shots[id][index];
-    const file = typeof shot.file === "string" ? shot.file : shot.file[lang];
-    return `<img class="hero-shot" src="${up}${file}" width="${shot.width}" height="${shot.height}" alt="">`;
-  };
-  const heroShots = [heroShot("nanoremote", 0), heroShot("plopsy", 1)].join("\n");
+  // "small" is set small: the word is the joke and the page's whole subject.
+  const { before, small, after } = page.headline;
+  const headline = `${e(before)}<span class="small">${e(small)}</span>${e(after)}`;
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -132,9 +162,11 @@ ${OUTPUTS.map((o) => `<link rel="alternate" hreflang="${o.lang}" href="${address
 <link rel="stylesheet" href="${up}assets/css/site.css">
 </head>
 <body>
-<header class="wrap">
+<header class="top-band">
+<div class="wrap">
 <div class="top"><a class="link" href="${other.lang === "en" ? up || "./" : `${up}vi/`}" hreflang="${other.lang}" lang="${other.lang}" title="${e(page.switch_title)}">${e(page.switch_label)}</a></div>
 <div class="hero">
+<div class="hero-text">
 <div class="who">
 <img class="avatar" src="${up}assets/img/avatar.jpg" width="240" height="240" alt="">
 <div>
@@ -142,26 +174,16 @@ ${OUTPUTS.map((o) => `<link rel="alternate" hreflang="${o.lang}" href="${address
 <p class="muted">${e(content.site.job)}</p>
 </div>
 </div>
-<h1>${e(page.headline)}</h1>
+<h1>${headline}</h1>
 <p class="muted">${e(page.tagline)}</p>
-<nav class="jump" aria-label="${e(page.apps_title)}">
-${Object.keys(content.apps)
-  .map((id) => `<a class="jump-link" href="#${id}" data-app="${id}">${e(content.apps[id].name)}</a>`)
-  .join("\n")}
-</nav>
 ${contact}
-<div class="hero-shots" aria-hidden="true">
-${heroShots}
+</div>
+${renderLauncher(content, lang, up)}
 </div>
 </div>
 </header>
 <main>
-<section class="band wrap">
-<h2 class="band-title">${e(page.apps_title)}</h2>
-<div class="cards">
 ${apps}
-</div>
-</section>
 </main>
 <footer class="footer">
 <div class="wrap row">
