@@ -5,6 +5,48 @@
     "email": "hienlpv@gmail.com",
     "github": "https://github.com/hienlpv"
   },
+  "shots": {
+    "nanoremote": [
+      {
+        "file": "assets/img/nanoremote-remote.webp",
+        "width": 540,
+        "height": 1140,
+        "alt": {
+          "en": "Nano Remote on a phone: a directional pad with a big OK button, back, home, power and microphone keys, and a volume bar.",
+          "vi": "Nano Remote trên điện thoại: vòng điều hướng với nút OK lớn, các phím quay lại, màn hình chính, nguồn, micro và thanh âm lượng."
+        }
+      },
+      {
+        "file": "assets/img/nanoremote-apps.webp",
+        "width": 540,
+        "height": 1140,
+        "alt": {
+          "en": "Nano Remote's Apps tab: a grid of streaming apps to open on the TV.",
+          "vi": "Thẻ Apps của Nano Remote: lưới các ứng dụng xem phim để mở trên TV."
+        }
+      }
+    ],
+    "plopsy": [
+      {
+        "file": "assets/img/plopsy-menu.webp",
+        "width": 540,
+        "height": 1140,
+        "alt": {
+          "en": "Plopsy's menu: a night room with a window, a big Play button and sleeping animals on the desk.",
+          "vi": "Menu của Plopsy: căn phòng ban đêm có cửa sổ, nút Play lớn và các con vật đang ngủ trên bàn."
+        }
+      },
+      {
+        "file": "assets/img/plopsy-play.webp",
+        "width": 540,
+        "height": 1140,
+        "alt": {
+          "en": "Plopsy during a game: animals drop into the box, the row of creatures sits on the desk, and three helpers sit under it.",
+          "vi": "Plopsy trong một ván: các con vật rơi vào hộp, hàng sinh vật nằm trên bàn và ba đồ trợ giúp ở bên dưới."
+        }
+      }
+    ]
+  },
   "en": {
     "title": "Hiển Lê — Android apps and small projects",
     "tagline": "Android apps and a few small projects.",

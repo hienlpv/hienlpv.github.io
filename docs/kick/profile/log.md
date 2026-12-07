@@ -18,3 +18,4 @@
   repo's `site/`) is added as the last task, after the personal page is live. Single-threaded Godot web export needs no
   special headers on Pages; smoothness on iPhone and audio are unknown until tried.
 - 2026-12-07: base done: script writes / (English) and /vi/ (Vietnamese) from site-src/content.json; 9 tests, one of them goes red when the content changes without a rebuild; other folders untouched.
+- 2026-12-07: shots done: four screenshots (two per app) cropped without the status bar, 540 x 1140 WebP of 18–28 KB, under assets/img/, with descriptions in both languages in content.json; 4 more tests (13 in all). Nano Remote shots are in Vietnamese (the app's language on the phone); Plopsy shots are of the current build and should be retaken at launch.
