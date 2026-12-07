@@ -78,7 +78,7 @@ Không có. Không máy chủ, không dữ liệu của khách, không cookie.
 
 | Rủi ro | Cách thử nhỏ | Trả lời |
 | --- | --- | --- |
-| Tiếng Việt hiện sai dấu hoặc lệch dòng với phông thay thế | thử một đoạn tiêu đề và một đoạn dài tiếng Việt với Inter (nhúng sẵn, có bộ chữ Việt), nửa giờ | chưa biết |
+| Tiếng Việt hiện sai dấu hoặc lệch dòng với phông thay thế | thử một đoạn tiêu đề và một đoạn dài tiếng Việt với Inter (nhúng sẵn, có bộ chữ Việt), nửa giờ | Đã thử (2026-12-07) ở 360 px: Inter bản biến thiên (ba bộ chữ Latin, Latin mở rộng, Việt; tổng 143 KB, giấy phép OFL kèm theo) hiện đủ mọi dấu chồng (ế ệ ở ữ ằ ẫ ặ ợ ụ…), chữ Ứ ở dòng đầu không bị cắt với dòng cao 1,1; cả ba bộ đều tải được từ chính repo này, không gọi nơi khác |
 | Sau khi đổi trang, địa chỉ cũ ngừng chạy | sau khi đẩy lên, gọi từng địa chỉ trong "Must not break" và kiểm mã 200 (nửa giờ; gom vào bài kiểm tra triển khai) | chưa biết |
 | Ảnh chụp Nano Remote lộ thông tin riêng (giờ, pin, tên TV đã ghép) | cắt thanh trạng thái, rà từng ảnh trước khi đưa lên (nửa giờ) | chưa biết |
 | Nút "Xin tham gia thử" không mở được thư trên máy khách không có ứng dụng thư | thử bấm trên Redmi và máy tính; email luôn hiện thành chữ ngay cạnh nút để khách chép (nửa giờ) | Đã thử (2026-12-07) trên Android: liên kết thư mở Gmail với đúng người nhận, tiêu đề và nội dung có đủ dấu tiếng Việt khi mã hóa theo chuẩn đường dẫn. Chưa thử trên máy tính và trên iPhone; email hiện thành chữ cạnh nút nên vẫn chép được nếu máy không có ứng dụng thư |
