@@ -38,6 +38,12 @@ test("pictures say their size, are described in the page's language and load laz
   for (const { lang } of OUTPUTS) {
     for (const m of render(content, lang).matchAll(/<img [^>]*>/g)) {
       const tag = m[0];
+      // The avatar is a 240 px square with no description: the handle beside it names it.
+      if (tag.includes('class="avatar"')) {
+        assert.match(tag, /width="240"/);
+        assert.match(tag, /alt=""/);
+        continue;
+      }
       assert.match(tag, /width="540"/);
       assert.match(tag, /height="1140"/);
       // The two pictures on the first screen repeat the cards below: shown at once and hidden from screen readers.

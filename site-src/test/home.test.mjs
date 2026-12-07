@@ -84,30 +84,51 @@ test("the tab icon is an SVG that the site serves itself, linked from each page"
   }
 });
 
-test("CCA-F is one plain link with no card and no description", () => {
+test("the home page no longer links or describes CCA-F, and the CCA-F page stays where it is", () => {
   const content = loadContent();
-  for (const { file, lang } of OUTPUTS) {
-    const up = "../".repeat(file.split("/").length - 1);
+  for (const { lang } of OUTPUTS) {
     const html = render(content, lang);
-    assert.ok(html.includes(`<a class="link" href="${up}cca-f/">${content[lang].more_cca}</a>`), `${lang} CCA-F link`);
-    assert.equal((html.match(/cca-f\//g) ?? []).length, 1, `${lang} links CCA-F once`);
+    assert.doesNotMatch(html, /cca-f/i, `${lang} still mentions CCA-F`);
   }
   assert.ok(existsSync(join(REPO, "cca-f/index.html")), "the CCA-F page must stay where it is");
 });
 
-test("the page order is the agreed one: header, apps, privacy, the CCA-F link, footer", () => {
+test("the page order is the agreed one: header, apps, footer; there is no privacy section", () => {
   const html = render(loadContent(), "en");
-  const order = ["<header", 'class="cards">', 'id="privacy"', 'href="cca-f/"', "<footer"].map((marker) => html.indexOf(marker));
+  const order = ["<header", 'class="cards">', "<footer"].map((marker) => html.indexOf(marker));
   assert.ok(order.every((i) => i >= 0), `a part is missing: ${order}`);
   assert.deepEqual([...order].sort((a, b) => a - b), order, "the parts are out of order");
 });
 
-test("the job title and email are on the page, and the email is written as plain text", () => {
+test("the job title is on the page, the name is not, and the handle is the small name", () => {
   const content = loadContent();
   for (const { lang } of OUTPUTS) {
     const html = render(content, lang);
     assert.ok(html.includes(`>${content.site.job}<`));
-    assert.ok(html.includes(`>${content.site.email}<`));
-    assert.ok(html.includes(`href="${content.site.github}"`));
+    assert.ok(html.includes(`<p class="handle">${content.site.handle}</p>`), `${lang} handle`);
+    assert.doesNotMatch(html, /Hiển Lê/, `${lang} shows the real name`);
+    assert.doesNotMatch(html, /id="privacy"/, `${lang} still has the privacy section`);
+  }
+});
+
+test("email and GitHub are icon links with a name for screen readers, in the hero and the footer", () => {
+  const content = loadContent();
+  for (const { lang } of OUTPUTS) {
+    const html = render(content, lang);
+    const mail = `<a class="icon-link" href="mailto:${content.site.email}" aria-label="${content[lang].email_label}`;
+    const git = `<a class="icon-link" href="${content.site.github}" aria-label="${content[lang].github_label}`;
+    assert.equal(html.split(mail).length - 1, 2, `${lang} mail icon in hero and footer`);
+    assert.equal(html.split(git).length - 1, 2, `${lang} GitHub icon in hero and footer`);
+  }
+});
+
+test("the avatar is the GitHub picture, served from this site", () => {
+  const path = join(REPO, "assets/img/avatar.jpg");
+  assert.ok(existsSync(path), "assets/img/avatar.jpg is missing");
+  assert.deepEqual([...readFileSync(path).subarray(0, 3)], [0xff, 0xd8, 0xff], "not a JPEG");
+  assert.ok(statSync(path).size <= 150 * 1024);
+  for (const { file, lang } of OUTPUTS) {
+    const up = "../".repeat(file.split("/").length - 1);
+    assert.ok(render(loadContent(), lang).includes(`<img class="avatar" src="${up}assets/img/avatar.jpg"`), `${lang} avatar`);
   }
 });

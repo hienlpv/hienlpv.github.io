@@ -103,6 +103,9 @@ Chọn `/` cho English và `/vi/` cho Tiếng Việt, nút chuyển là một đ
 "mặc định nên là English"). Không tự đổi theo trình duyệt, để địa chỉ chia sẻ luôn ra cùng ngôn ngữ.
 Bỏ: tự nhận ngôn ngữ trình duyệt. Tốn thêm khoảng nửa ngày so với một ngôn ngữ (viết và rà hai bản).
 
+### Bỏ mục Quyền riêng tư và liên kết CCA-F, thay tên bằng hienlpv (2026-12-07, vòng duyệt 1)
+Hien nhận xét thêm: lấy ảnh đại diện GitHub để hiện, không hiện "Hiển Lê" mà chỉ `hienlpv` nhỏ, email và GitHub chỉ là hai biểu tượng ở chỗ liên hệ, bỏ mục Quyền riêng tư và liên kết CCA-F. Màn đầu nay: ảnh đại diện (tệp `assets/img/avatar.jpg`, 8 KB, tải từ GitHub theo lời Hien, phục vụ từ chính trang), `hienlpv` nhỏ, chức danh, tiêu đề lớn "Android apps and small projects", một dòng nói về hai app, hai nút nhảy tới app, hai biểu tượng liên hệ (lặp lại ở chân trang). Tiêu đề, mô tả, ảnh chia sẻ, dòng bản quyền và lời mở đầu thư xin thử không còn tên thật. Bỏ: tóm tắt quyền riêng tư trên trang (nên không cần bài kiểm tra ngày chính sách), liên kết CCA-F. Giữ: liên kết chính sách đầy đủ trong thẻ mỗi app (địa chỉ đã đăng ký không đổi), trang CCA-F không bị xóa. Đổi sau này tốn nửa ngày hoặc ít hơn.
+
 ### Giao diện nền tối theo Raycast, thay cho Cal.com (2026-12-07, vòng duyệt 1)
 Xem bản dựng sáng đầu tiên, Hien nhận xét "thiết kế đơn điệu quá" và nhờ chọn lại một thiết kế thiên về tối từ cùng kho.
 Chọn **Raycast**: một nền tối liền mạch (`#07080a`), mặt thẻ bậc thang `#0d0d0d` → `#121212`, viền mảnh `#242728`,

@@ -20,9 +20,7 @@ tìm thấy nó trên Google Play.
 
 - Trang chủ ở địa chỉ gốc, hai ngôn ngữ (tiếng Anh và tiếng Việt, có nút chuyển), **mặc định tiếng Anh** (Hien,
   2026-12-07), đọc tốt trên điện thoại.
-- Phần giới thiệu gọn về Hien: tên (GitHub ghi "Hiển Lê", tên đăng nhập hienlpv, "FE Developer"), ảnh nếu Hien muốn, một hai
-  câu bạn là ai và đang làm gì, và email `hienlpv@gmail.com` hiện công khai (Hien, 2026-12-07: "hiện email"), có thêm đường
-  dẫn GitHub, và chức danh "FE Developer" (Hien, 2026-12-07: "có hiện chức danh"). Không nhắc công ty.
+- Phần giới thiệu gọn: ảnh đại diện lấy từ GitHub, chỉ tên đăng nhập `hienlpv` hiện nhỏ, không hiện tên thật (Hien, 2026-12-07, vòng duyệt 1: "đừng show Hiển Lê, chỉ show hienlpv nhỏ"), chức danh "FE Developer", một dòng nói đang làm gì, và email `hienlpv@gmail.com` cùng đường dẫn GitHub **chỉ là hai biểu tượng** ở chỗ liên hệ (cùng lời nhắn). Email vẫn hiện thành chữ trong thẻ Nano Remote, cho điện thoại không có app thư. Không nhắc công ty.
 - Một thẻ cho mỗi **app** (Nano Remote for Android TV, Plopsy: Drop & Merge Animals) trên cùng trang: tên, một hai câu
   giới thiệu, hình chụp từ app thật trên điện thoại của Hien, nút theo tình trạng, đường dẫn đến chính sách quyền riêng tư
   của app đó.
@@ -30,10 +28,7 @@ tìm thấy nó trên Google Play.
     danh sách người thử, vì đợt thử kín chỉ nhận người có tên trong danh sách. Khi Hien thêm người đó, họ dùng đường dẫn
     tham gia thử của Google Play.
   - **Plopsy:** nhãn "Coming soon" cho đến khi có đợt thử hoặc bản công khai; khi có thì đổi thành nút thật.
-- Một đường dẫn đến trang CCA-F, không có thẻ giới thiệu (Hien, 2026-12-07: "không nên giới thiệu cca-f, giữ link để truy
-  cập là được"). Thay cho lựa chọn ghi nguồn gốc đã chọn trước đó.
-- Mục "Quyền riêng tư" ngắn trên trang: tóm tắt bằng vài câu dễ hiểu mỗi sản phẩm thu thập gì (từ chính sách đã có) và nói
-  rõ chính trang này không theo dõi ai; dẫn đến từng chính sách đầy đủ. Không viết điều khoản mới.
+- **Đã bỏ khỏi trang chủ (Hien, 2026-12-07, vòng duyệt 1):** liên kết đến trang CCA-F và mục "Quyền riêng tư" tóm tắt. Trang CCA-F vẫn nằm đúng địa chỉ cũ, chỉ không được dẫn từ trang chủ. Đường dẫn đến chính sách đầy đủ của mỗi app vẫn có trong thẻ của app đó, nên chính sách vẫn mở được trong hai lần chạm.
 - Cách thêm sản phẩm hoặc mở thẻ thành trang riêng về sau mà không làm hỏng đường dẫn cũ.
 
 ## Out
@@ -47,7 +42,7 @@ tìm thấy nó trên Google Play.
 
 ## What success looks like
 
-- Khách vào `https://hienlpv.github.io/` thấy ngay hai app và liên kết CCA-F, biết bấm vào đâu, trên điện thoại không phải phóng to.
+- Khách vào `https://hienlpv.github.io/` thấy ngay hai app, biết bấm vào đâu, trên điện thoại không phải phóng to.
 - Từ trang chủ, mở được chính sách quyền riêng tư của mỗi app trong hai lần chạm.
 - Các địa chỉ quyền riêng tư và trang CCA-F đang dùng vẫn trả về bình thường sau khi đổi trang.
 - Khi Nano Remote hoặc Plopsy lên Google Play, đổi nút thẻ chỉ ở một chỗ, trong vài phút.

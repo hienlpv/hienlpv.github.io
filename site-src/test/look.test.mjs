@@ -84,7 +84,7 @@ test("the shapes keep to the agreed radii and nothing is rounder than 16 px", ()
 
 test("buttons and links meant to be tapped are at least 44 x 44 px", () => {
   assert.equal(tokens().tap, "44px");
-  for (const selector of [".button", ".link"]) {
+  for (const selector of [".button", ".link", ".icon-link"]) {
     const rule = css.match(new RegExp(`${selector.replace(".", "\\.")}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
     assert.match(rule, /min-height\s*:\s*var\(--tap\)/, `${selector} needs min-height: var(--tap)`);
     assert.match(rule, /min-width\s*:\s*var\(--tap\)/, `${selector} needs min-width: var(--tap)`);
