@@ -8,7 +8,10 @@
   "shots": {
     "nanoremote": [
       {
-        "file": "assets/img/nanoremote-remote.webp",
+        "file": {
+          "en": "assets/img/nanoremote-remote-en.webp",
+          "vi": "assets/img/nanoremote-remote-vi.webp"
+        },
         "width": 540,
         "height": 1140,
         "alt": {
@@ -17,7 +20,10 @@
         }
       },
       {
-        "file": "assets/img/nanoremote-apps.webp",
+        "file": {
+          "en": "assets/img/nanoremote-apps-en.webp",
+          "vi": "assets/img/nanoremote-apps-vi.webp"
+        },
         "width": 540,
         "height": 1140,
         "alt": {
