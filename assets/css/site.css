@@ -157,6 +157,21 @@ a {
 .card .actions {
   margin-top: auto;
 }
+.lead {
+  max-width: 60ch;
+  margin: -16px 0 32px;
+}
+.facts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+}
+@media (min-width: 960px) {
+  .cards-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 .status {
   display: inline-block;
   align-self: flex-start;

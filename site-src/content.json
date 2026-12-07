@@ -46,6 +46,63 @@
       }
     }
   },
+  "privacy": {
+    "site": {
+      "title": { "en": "This page", "vi": "Trang này" },
+      "bullets": {
+        "en": [
+          "This home page uses no cookies, no analytics and no scripts, and it loads nothing from other sites.",
+          "Its fonts and pictures are served from this site itself.",
+          "The CCA-F study site is a separate page. It keeps your study progress in your own browser, on your device."
+        ],
+        "vi": [
+          "Trang chủ này không dùng cookie, không dùng công cụ phân tích và không có script, cũng không tải gì từ trang khác.",
+          "Phông chữ và hình ảnh đều nằm ngay trên trang này.",
+          "Trang ôn thi CCA-F là một trang riêng. Nó lưu tiến độ học trong chính trình duyệt trên máy của bạn."
+        ]
+      }
+    },
+    "apps": {
+      "nanoremote": {
+        "updated": "2026-10-17",
+        "bullets": {
+          "en": [
+            "No accounts and no server of its own. Your paired TVs, macros and settings stay on your phone.",
+            "It talks to your TV directly over your local network, using an encrypted connection.",
+            "The microphone is used only for voice search while you hold the button. The audio goes to your TV and is not recorded.",
+            "The free version shows banner ads from Google AdMob, and Google may use ad-related information such as your advertising ID. In the EEA, the UK and Switzerland the app asks for your consent first. Nano Remote Pro shows no ads.",
+            "Crash reports go to Sentry: technical details only, with no IP address and no personal identifiers."
+          ],
+          "vi": [
+            "Không có tài khoản và không có máy chủ riêng. Các TV đã ghép, macro và cài đặt chỉ nằm trên điện thoại của bạn.",
+            "Ứng dụng nói chuyện trực tiếp với TV qua mạng nội bộ, bằng kết nối được mã hóa.",
+            "Micro chỉ dùng cho tìm kiếm bằng giọng nói, khi bạn giữ nút. Âm thanh được gửi tới TV và không bị ghi lại.",
+            "Bản miễn phí hiển thị quảng cáo biểu ngữ của Google AdMob, và Google có thể dùng thông tin liên quan đến quảng cáo như mã quảng cáo của thiết bị. Ở Khu vực Kinh tế Châu Âu, Anh và Thụy Sĩ, ứng dụng hỏi ý kiến bạn trước. Nano Remote Pro không có quảng cáo.",
+            "Báo cáo sự cố gửi tới Sentry: chỉ có chi tiết kỹ thuật, không có địa chỉ IP và không có mã định danh cá nhân."
+          ]
+        }
+      },
+      "plopsy": {
+        "updated": "2026-10-31",
+        "bullets": {
+          "en": [
+            "No accounts and no server of its own. Your best score, unlocked animals, helper items and settings stay on your phone.",
+            "The game signs you in to Google Play Games so your scores can appear on leaderboards, and it sends your scores and achievement progress to Google.",
+            "Ads come from Google AdMob: between games, and ads you choose to watch. In the EEA, the UK and Switzerland the game asks for your consent first.",
+            "Remove Ads is a one-time purchase through Google Play Billing, and the game never sees your payment details.",
+            "No analytics software and no crash-reporting software of its own."
+          ],
+          "vi": [
+            "Không có tài khoản và không có máy chủ riêng. Điểm cao nhất, các con vật đã mở, đồ trợ giúp và cài đặt chỉ nằm trên điện thoại của bạn.",
+            "Trò chơi đăng nhập Google Play Games để điểm của bạn hiện trên bảng xếp hạng, và gửi điểm cùng tiến độ thành tích cho Google.",
+            "Quảng cáo đến từ Google AdMob: giữa các ván và quảng cáo bạn tự chọn xem. Ở Khu vực Kinh tế Châu Âu, Anh và Thụy Sĩ, trò chơi hỏi ý kiến bạn trước.",
+            "Gỡ quảng cáo (Remove Ads) là một lần mua qua Google Play Billing, và trò chơi không bao giờ thấy thông tin thanh toán của bạn.",
+            "Không có phần mềm phân tích và không có phần mềm báo lỗi riêng."
+          ]
+        }
+      }
+    }
+  },
   "shots": {
     "nanoremote": [
       {
@@ -110,6 +167,11 @@
     "request_hint_after": "using the email of your Google account.",
     "privacy_link": "Privacy policy",
     "policy_note_other_language": "(English)",
+    "privacy_title": "Privacy",
+    "privacy_intro": "What this page and each app do with information, in a few lines. The full policy of each app is the source and is linked in its block.",
+    "privacy_dated": "Policy dated",
+    "privacy_full": "Read the full policy",
+    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "footer": "© 2026 Hiển Lê"
   },
   "vi": {
@@ -128,6 +190,11 @@
     "request_hint_after": "bằng email của tài khoản Google bạn dùng.",
     "privacy_link": "Chính sách quyền riêng tư",
     "policy_note_other_language": "(tiếng Anh)",
+    "privacy_title": "Quyền riêng tư",
+    "privacy_intro": "Trang này và từng ứng dụng làm gì với thông tin, trong vài dòng. Chính sách đầy đủ của mỗi ứng dụng là nguồn và có đường dẫn ngay trong khối của nó.",
+    "privacy_dated": "Chính sách ngày",
+    "privacy_full": "Đọc toàn văn chính sách",
+    "months": ["thg 1", "thg 2", "thg 3", "thg 4", "thg 5", "thg 6", "thg 7", "thg 8", "thg 9", "thg 10", "thg 11", "thg 12"],
     "footer": "© 2026 Hiển Lê"
   }
 }

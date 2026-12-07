@@ -69,6 +69,44 @@ ${actions}
 </article>`;
 }
 
+// 2026-10-17 as "17 Oct 2026" (English) or "17 thg 10, 2026" (Vietnamese).
+function formatDate(iso, lang, months) {
+  const [year, month, day] = iso.split("-");
+  const name = months[Number(month) - 1];
+  return lang === "vi" ? `${Number(day)} ${name}, ${year}` : `${Number(day)} ${name} ${year}`;
+}
+
+// The short summary of what this page and each app do with information; the full policies stay the source.
+function renderPrivacy(content, lang, up) {
+  const page = content[lang];
+  const e = escapeHtml;
+  const list = (bullets) => `<ul class="facts">\n${bullets.map((b) => `<li>${e(b)}</li>`).join("\n")}\n</ul>`;
+  const blocks = [
+    `<article class="card">
+<h3>${e(content.privacy.site.title[lang])}</h3>
+${list(content.privacy.site.bullets[lang])}
+</article>`,
+  ];
+  for (const [id, entry] of Object.entries(content.privacy.apps)) {
+    const app = content.apps[id];
+    const policy = app.privacy[lang];
+    const note = policy.lang === lang ? "" : ` ${e(page.policy_note_other_language)}`;
+    blocks.push(`<article class="card">
+<h3>${e(app.name)}</h3>
+${list(entry.bullets[lang])}
+<p class="muted">${e(page.privacy_dated)} ${e(formatDate(entry.updated, lang, page.months))}</p>
+<p><a class="link" href="${up}${policy.path}">${e(page.privacy_full)}${note}</a></p>
+</article>`);
+  }
+  return `<section class="band wrap" id="privacy">
+<h2 class="band-title">${e(page.privacy_title)}</h2>
+<p class="muted lead">${e(page.privacy_intro)}</p>
+<div class="cards cards-3">
+${blocks.join("\n")}
+</div>
+</section>`;
+}
+
 export function render(content, lang) {
   const page = content[lang];
   if (!OUTPUTS.some((o) => o.lang === lang) || !page) {
@@ -111,6 +149,7 @@ export function render(content, lang) {
 ${apps}
 </div>
 </section>
+${renderPrivacy(content, lang, up)}
 </main>
 <footer class="footer">
 <div class="wrap row">
