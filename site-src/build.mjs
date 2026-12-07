@@ -71,6 +71,12 @@ function renderApp(content, id, lang, up) {
     if (!app.store_url) throw new Error(`${app.name} is set to "get-it" but has no store_url`);
     actions = `<a class="button" href="${e(app.store_url)}">${e(page.button_get)}</a>`;
   }
+  // An app with a `play_url` also offers a trial in the browser, whatever its status; the path is relative like the others.
+  if (app.play_url) {
+    actions = `<a class="button" href="${up}${e(app.play_url)}">${e(page.button_play)}</a>
+<p class="muted">${e(page.play_hint)}</p>
+${actions}`;
+  }
   const policy = app.privacy[lang];
   const note = policy.lang === lang ? "" : ` ${e(page.policy_note_other_language)}`;
   return `<section class="app" id="${id}" data-app="${id}" style="--accent:${app.accent}">

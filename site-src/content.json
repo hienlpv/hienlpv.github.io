@@ -46,6 +46,7 @@
         "vi": "Trò xếp hình êm dịu: thả các con vật vào hộp, ghép hai con giống nhau và nhìn chúng lớn dần tới chú Heo."
       },
       "status": "coming-soon",
+      "play_url": "plopsy/play/",
       "join_url": null,
       "store_url": null,
       "privacy": {
@@ -122,6 +123,8 @@
     "github_label": "GitHub",
     "apps_title": "Apps",
     "status_coming_soon": "Coming soon",
+    "button_play": "Try it in your browser",
+    "play_hint": "A test version without ads or leaderboards. Best on a phone.",
     "button_request_join": "Request to join the test",
     "button_join": "Join the test",
     "button_get": "Get it on Google Play",
@@ -147,6 +150,8 @@
     "github_label": "GitHub",
     "apps_title": "Ứng dụng",
     "status_coming_soon": "Sắp ra mắt",
+    "button_play": "Chơi thử trên trình duyệt",
+    "play_hint": "Bản thử, không có quảng cáo và bảng xếp hạng. Chơi trên điện thoại sẽ hợp nhất.",
     "button_request_join": "Xin tham gia thử",
     "button_join": "Tham gia thử",
     "button_get": "Tải trên Google Play",
