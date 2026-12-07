@@ -1,0 +1,4 @@
+# The two generated pages and their source use LF, so the saved pages equal what the script writes on any machine.
+/index.html text eol=lf
+/vi/index.html text eol=lf
+/site-src/** text eol=lf

@@ -1,0 +1,164 @@
+{
+  "site": {
+    "handle": "hienlpv",
+    "email": "hienlpv@gmail.com",
+    "github": "https://github.com/hienlpv",
+    "job": "FE Developer",
+    "join_mail": {
+      "subject": {
+        "en": "Request to join the Nano Remote test",
+        "vi": "Xin tham gia thử Nano Remote"
+      },
+      "body": {
+        "en": "Hi,\n\nI'd like to join the Nano Remote test.\n\nThe email of my Google account (the one I use on Google Play):\n",
+        "vi": "Xin chào,\n\nMình muốn tham gia thử Nano Remote.\n\nEmail tài khoản Google mình dùng trên Google Play:\n"
+      }
+    }
+  },
+  "apps": {
+    "nanoremote": {
+      "name": "Nano Remote for Android TV",
+      "description": {
+        "en": "Turn your phone into a remote for Android TV and Google TV: a directional pad, volume, power, voice and the apps you open most.",
+        "vi": "Biến điện thoại thành điều khiển cho Android TV và Google TV: vòng điều hướng, âm lượng, nguồn, giọng nói và các ứng dụng bạn hay mở."
+      },
+      "status": "request-join",
+      "join_url": "https://play.google.com/apps/testing/com.hienlpv.nanoremote",
+      "store_url": null,
+      "privacy": {
+        "en": {
+          "path": "nanoremote/privacy/",
+          "lang": "en"
+        },
+        "vi": {
+          "path": "nanoremote/privacy/vi/",
+          "lang": "vi"
+        }
+      },
+      "short": "Nano Remote",
+      "accent": "#ffb020",
+      "icon": "assets/img/icon-nanoremote.jpg"
+    },
+    "plopsy": {
+      "name": "Plopsy: Drop & Merge Animals",
+      "description": {
+        "en": "A cosy drop-and-merge puzzle: drop animals into the box, match two of a kind and watch them grow up to the Pig.",
+        "vi": "Trò xếp hình êm dịu: thả các con vật vào hộp, ghép hai con giống nhau và nhìn chúng lớn dần tới chú Heo."
+      },
+      "status": "coming-soon",
+      "join_url": null,
+      "store_url": null,
+      "privacy": {
+        "en": {
+          "path": "plopsy/privacy/",
+          "lang": "en"
+        },
+        "vi": {
+          "path": "plopsy/privacy/",
+          "lang": "en"
+        }
+      },
+      "short": "Plopsy",
+      "accent": "#f58fae",
+      "icon": "assets/img/icon-plopsy.jpg"
+    }
+  },
+  "shots": {
+    "nanoremote": [
+      {
+        "file": {
+          "en": "assets/img/nanoremote-remote-en.webp",
+          "vi": "assets/img/nanoremote-remote-vi.webp"
+        },
+        "width": 540,
+        "height": 1140,
+        "alt": {
+          "en": "Nano Remote on a phone: a directional pad with a big OK button, back, home, power and microphone keys, and a volume bar.",
+          "vi": "Nano Remote trên điện thoại: vòng điều hướng với nút OK lớn, các phím quay lại, màn hình chính, nguồn, micro và thanh âm lượng."
+        }
+      },
+      {
+        "file": {
+          "en": "assets/img/nanoremote-apps-en.webp",
+          "vi": "assets/img/nanoremote-apps-vi.webp"
+        },
+        "width": 540,
+        "height": 1140,
+        "alt": {
+          "en": "Nano Remote's Apps tab: a grid of streaming apps to open on the TV.",
+          "vi": "Thẻ Apps của Nano Remote: lưới các ứng dụng xem phim để mở trên TV."
+        }
+      }
+    ],
+    "plopsy": [
+      {
+        "file": "assets/img/plopsy-menu.webp",
+        "width": 540,
+        "height": 1140,
+        "alt": {
+          "en": "Plopsy's menu: a night room with a window, a big Play button and sleeping animals on the desk.",
+          "vi": "Menu của Plopsy: căn phòng ban đêm có cửa sổ, nút Play lớn và các con vật đang ngủ trên bàn."
+        }
+      },
+      {
+        "file": "assets/img/plopsy-play.webp",
+        "width": 540,
+        "height": 1140,
+        "alt": {
+          "en": "Plopsy during a game: animals drop into the box, the row of creatures sits on the desk, and three helpers sit under it.",
+          "vi": "Plopsy trong một ván: các con vật rơi vào hộp, hàng sinh vật nằm trên bàn và ba đồ trợ giúp ở bên dưới."
+        }
+      }
+    ]
+  },
+  "en": {
+    "title": "hienlpv — I make small apps",
+    "description": "Android apps by hienlpv: Nano Remote, a remote for Android TV, and Plopsy, a cosy drop-and-merge game.",
+    "og_image_alt": "hienlpv, I make small apps: the icons of Nano Remote and Plopsy on a home screen of empty slots.",
+    "tagline": "Each one below: what it does, and how to try it.",
+    "switch_label": "Tiếng Việt",
+    "switch_title": "Đọc bằng tiếng Việt",
+    "email_label": "Email",
+    "github_label": "GitHub",
+    "apps_title": "Apps",
+    "status_coming_soon": "Coming soon",
+    "button_request_join": "Request to join the test",
+    "button_join": "Join the test",
+    "button_get": "Get it on Google Play",
+    "request_hint": "Or write to",
+    "request_hint_after": "using the email of your Google account.",
+    "privacy_link": "Privacy policy",
+    "policy_note_other_language": "(English)",
+    "footer": "© 2026 hienlpv",
+    "headline": {
+      "before": "I make ",
+      "small": "small",
+      "after": " apps."
+    }
+  },
+  "vi": {
+    "title": "hienlpv — Mình làm các ứng dụng nhỏ",
+    "description": "Ứng dụng Android của hienlpv: Nano Remote, điều khiển cho Android TV, và Plopsy, trò xếp hình êm dịu.",
+    "og_image_alt": "hienlpv, mình làm các ứng dụng nhỏ: biểu tượng Nano Remote và Plopsy trên màn hình chính còn nhiều ô trống.",
+    "tagline": "Mỗi ứng dụng ở bên dưới: nó làm gì và thử bằng cách nào.",
+    "switch_label": "English",
+    "switch_title": "Read in English",
+    "email_label": "Email",
+    "github_label": "GitHub",
+    "apps_title": "Ứng dụng",
+    "status_coming_soon": "Sắp ra mắt",
+    "button_request_join": "Xin tham gia thử",
+    "button_join": "Tham gia thử",
+    "button_get": "Tải trên Google Play",
+    "request_hint": "Hoặc viết thư tới",
+    "request_hint_after": "bằng email của tài khoản Google bạn dùng.",
+    "privacy_link": "Chính sách quyền riêng tư",
+    "policy_note_other_language": "(tiếng Anh)",
+    "footer": "© 2026 hienlpv",
+    "headline": {
+      "before": "Mình làm các ứng dụng ",
+      "small": "nhỏ",
+      "after": "."
+    }
+  }
+}
