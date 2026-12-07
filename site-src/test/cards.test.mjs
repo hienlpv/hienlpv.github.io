@@ -71,15 +71,31 @@ test("Nano Remote's pictures follow the page language; Plopsy's are shared", () 
   assert.match(card(render(content, "vi"), content.apps.plopsy.name), /src="\.\.\/assets\/img\/plopsy-menu\.webp"/);
 });
 
-test("coming-soon shows a label and no button", () => {
+test("coming-soon shows a label and no button of its own", () => {
   const content = withStatus(loadContent(), "plopsy", "coming-soon");
   assert.equal(loadContent().apps.plopsy.status, "coming-soon", "Plopsy starts as coming soon");
+  content.apps.plopsy.play_url = null;
   const en = card(render(content, "en"), content.apps.plopsy.name);
   const vi = card(render(content, "vi"), content.apps.plopsy.name);
   assert.match(en, /class="status">Coming soon</);
   assert.match(vi, /class="status">Sắp ra mắt</);
   assert.doesNotMatch(en, /class="button"/);
   assert.doesNotMatch(vi, /class="button"/);
+});
+
+test("an app with a play link gets one button to its browser trial, from either language, and the trial is really there", () => {
+  const content = loadContent();
+  const { play_url } = content.apps.plopsy;
+  assert.equal(play_url, "plopsy/play/");
+  assert.ok(existsSync(join(REPO, play_url, "index.html")), "the trial has no index.html");
+  assert.ok(existsSync(join(REPO, play_url, "index.wasm")) && existsSync(join(REPO, play_url, "index.pck")));
+  const en = card(render(content, "en"), content.apps.plopsy.name);
+  const vi = card(render(content, "vi"), content.apps.plopsy.name);
+  assert.match(en, /<a class="button" href="plopsy\/play\/">Try it in your browser<\/a>/);
+  assert.match(vi, /<a class="button" href="\.\.\/plopsy\/play\/">Chơi thử trên trình duyệt<\/a>/);
+  assert.equal((en.match(/class="button"/g) ?? []).length, 1);
+  // The other app has no trial and gets none.
+  assert.doesNotMatch(card(render(content, "en"), content.apps.nanoremote.name), /plopsy\/play/);
 });
 
 test("request-join is a mail link to Hien with a ready subject and a body that asks for the Google account email", () => {
