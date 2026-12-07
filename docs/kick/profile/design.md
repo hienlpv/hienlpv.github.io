@@ -81,8 +81,8 @@ Không có. Không máy chủ, không dữ liệu của khách, không cookie.
 | Tiếng Việt hiện sai dấu hoặc lệch dòng với phông thay thế | thử một đoạn tiêu đề và một đoạn dài tiếng Việt với Inter (nhúng sẵn, có bộ chữ Việt), nửa giờ | chưa biết |
 | Sau khi đổi trang, địa chỉ cũ ngừng chạy | sau khi đẩy lên, gọi từng địa chỉ trong "Must not break" và kiểm mã 200 (nửa giờ; gom vào bài kiểm tra triển khai) | chưa biết |
 | Ảnh chụp Nano Remote lộ thông tin riêng (giờ, pin, tên TV đã ghép) | cắt thanh trạng thái, rà từng ảnh trước khi đưa lên (nửa giờ) | chưa biết |
-| Nút "Xin tham gia thử" không mở được thư trên máy khách không có ứng dụng thư | thử bấm trên Redmi và máy tính; email luôn hiện thành chữ ngay cạnh nút để khách chép (nửa giờ) | chưa biết |
-| Thư xin tham gia thiếu email tài khoản Google (Play chỉ thêm đúng email đó) | thư soạn sẵn có tiêu đề và nội dung nhắc ghi email tài khoản Google, hai ngôn ngữ (nửa giờ) | chưa biết |
+| Nút "Xin tham gia thử" không mở được thư trên máy khách không có ứng dụng thư | thử bấm trên Redmi và máy tính; email luôn hiện thành chữ ngay cạnh nút để khách chép (nửa giờ) | Đã thử (2026-12-07) trên Android: liên kết thư mở Gmail với đúng người nhận, tiêu đề và nội dung có đủ dấu tiếng Việt khi mã hóa theo chuẩn đường dẫn. Chưa thử trên máy tính và trên iPhone; email hiện thành chữ cạnh nút nên vẫn chép được nếu máy không có ứng dụng thư |
+| Thư xin tham gia thiếu email tài khoản Google (Play chỉ thêm đúng email đó) | thư soạn sẵn có tiêu đề và nội dung nhắc ghi email tài khoản Google, hai ngôn ngữ (nửa giờ) | Đã thử (2026-12-07): thư soạn sẵn tiếng Việt hiện đủ ba phần (tiêu đề, lời chào, dòng nhắc email tài khoản Google). Bản tiếng Anh viết khi dựng thẻ |
 | Email công khai bị máy quét thư rác thu thập | không che: email này đã công khai dạng chữ ở ba trang chính sách và trên Google Play, và che bằng script trái lời "không script" | đã trả lời: chấp nhận thư rác |
 
 ## Decisions
