@@ -43,7 +43,7 @@ function checkApp(app) {
   if (!HEX.test(app.accent ?? "")) throw new Error(`${app.name} needs an accent colour such as #ffb020`);
 }
 
-// One app, one section: its icon and words on one side, its screens rising from the bottom edge on the other.
+// One app, one section: its icon and words on one side, its two screens, shown whole, on the other.
 function renderApp(content, id, lang, up) {
   const app = content.apps[id];
   const page = content[lang];
