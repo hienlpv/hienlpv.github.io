@@ -34,6 +34,14 @@ test("each page says its own language and has a title", () => {
   }
 });
 
+test("each page offers the other language, named in that language, and links to its page", () => {
+  const content = loadContent();
+  const english = render(content, "en");
+  const vietnamese = render(content, "vi");
+  assert.match(english, /<a class="link" href="vi\/" hreflang="vi" lang="vi"[^>]*>Tiếng Việt<\/a>/);
+  assert.match(vietnamese, /<a class="link" href="\.\.\/" hreflang="en" lang="en"[^>]*>English<\/a>/);
+});
+
 test("rendering twice gives the same page", () => {
   const content = loadContent();
   assert.equal(render(content, "en"), render(content, "en"));

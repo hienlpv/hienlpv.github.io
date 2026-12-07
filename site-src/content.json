@@ -3,7 +3,24 @@
     "name": "Hiển Lê",
     "handle": "hienlpv",
     "email": "hienlpv@gmail.com",
-    "github": "https://github.com/hienlpv"
+    "github": "https://github.com/hienlpv",
+    "job": "FE Developer"
+  },
+  "apps": {
+    "nanoremote": {
+      "name": "Nano Remote for Android TV",
+      "description": {
+        "en": "Turn your phone into a remote for Android TV and Google TV: a directional pad, volume, power, voice and the apps you open most.",
+        "vi": "Biến điện thoại thành điều khiển cho Android TV và Google TV: vòng điều hướng, âm lượng, nguồn, giọng nói và các ứng dụng bạn hay mở."
+      }
+    },
+    "plopsy": {
+      "name": "Plopsy: Drop & Merge Animals",
+      "description": {
+        "en": "A cosy drop-and-merge puzzle: drop animals into the box, match two of a kind and watch them grow up to the Pig.",
+        "vi": "Trò xếp hình êm dịu: thả các con vật vào hộp, ghép hai con giống nhau và nhìn chúng lớn dần tới chú Heo."
+      }
+    }
   },
   "shots": {
     "nanoremote": [
@@ -55,12 +72,22 @@
   },
   "en": {
     "title": "Hiển Lê — Android apps and small projects",
-    "tagline": "Android apps and a few small projects.",
-    "switch_label": "Tiếng Việt"
+    "tagline": "I build Android apps and a few small projects.",
+    "switch_label": "Tiếng Việt",
+    "switch_title": "Đọc bằng tiếng Việt",
+    "email_label": "Email me",
+    "github_label": "GitHub",
+    "apps_title": "Apps",
+    "footer": "© 2026 Hiển Lê"
   },
   "vi": {
     "title": "Hiển Lê — Ứng dụng Android và các dự án nhỏ",
-    "tagline": "Ứng dụng Android và vài dự án nhỏ.",
-    "switch_label": "English"
+    "tagline": "Mình làm ứng dụng Android và vài dự án nhỏ.",
+    "switch_label": "English",
+    "switch_title": "Read in English",
+    "email_label": "Gửi email",
+    "github_label": "GitHub",
+    "apps_title": "Ứng dụng",
+    "footer": "© 2026 Hiển Lê"
   }
 }
