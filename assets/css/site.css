@@ -1,17 +1,22 @@
-/* The look of the home pages: a white page, black actions, grey cards that hold the apps' own screens, a dark footer.
-   Values follow the Cal.com system from awesome-design-md (values only). Tests in site-src/test/look.test.mjs check them. */
+/* The look of the home pages: one continuous dark page, white actions, surfaces that step up from the canvas,
+   and a colour of its own for each app, used only behind that app's screens.
+   Values follow the Raycast system from awesome-design-md (values only). Tests in site-src/test/look.test.mjs check them. */
 :root {
-  --canvas: #ffffff;
-  --ink: #111111;
-  --body: #374151;
-  --muted: #4b5563;
-  --hairline: #e5e7eb;
-  --card: #f5f5f5;
-  --dark: #101010;
-  --on-dark: #e5e7eb;
+  --canvas: #07080a;
+  --surface: #0d0d0d;
+  --card: #121212;
+  --ink: #f4f4f6;
+  --body: #cdcdcd;
+  --muted: #9c9c9d;
+  --hairline: #242728;
+  --hairline-strong: #3a3d3f;
+  --dark: #0d0d0d;
+  --on-dark: #cdcdcd;
   --on-dark-link: #ffffff;
-  --button-bg: #111111;
-  --button-ink: #ffffff;
+  --button-bg: #ffffff;
+  --button-ink: #07080a;
+  --accent-nanoremote: #57c1ff;
+  --accent-plopsy: #ffc533;
   --radius-button: 8px;
   --radius-card: 12px;
   --radius-shot: 16px;
@@ -30,12 +35,18 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
 }
 body {
   margin: 0;
-  background: var(--canvas);
+  /* The top of the page carries both app colours, faintly, as one wash across the full width that fades into the canvas. */
+  background:
+    radial-gradient(45% 420px at 15% 0%, rgba(87, 193, 255, 0.16), transparent),
+    radial-gradient(40% 380px at 88% 0%, rgba(255, 197, 51, 0.12), transparent),
+    var(--canvas);
   color: var(--body);
   font: 400 16px/1.6 var(--font);
+  font-feature-settings: "calt", "kern", "liga", "ss03";
 }
 .wrap {
   max-width: 1040px;
@@ -51,9 +62,9 @@ h3 {
   margin: 0;
 }
 h1 {
-  font-size: clamp(36px, 9vw, 64px);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-size: clamp(40px, 11vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 h2 {
   font-size: clamp(26px, 6vw, 40px);
@@ -89,7 +100,7 @@ a {
   text-decoration: none;
 }
 .button:active {
-  background: #242424;
+  background: #e8e8e8;
 }
 .link {
   display: inline-flex;
@@ -116,14 +127,114 @@ a {
   padding-top: var(--space-section);
   padding-bottom: var(--space-section);
 }
+
+/* The first screen belongs to the hero alone; the apps start on the next one. */
 .hero {
   display: grid;
+  align-content: center;
   gap: 16px;
+  min-height: calc(100vh - 68px);
+  min-height: calc(100svh - 68px);
   padding-top: 24px;
+  padding-bottom: 48px;
+}
+.hero h1 {
+  font-size: clamp(48px, 13vw, 96px);
+}
+/* On a phone the apps start right under the hero; from 860 px the first screen also shows the two apps. */
+.hero-shots {
+  display: none;
+}
+@media (min-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 48px;
+    grid-auto-rows: min-content;
+  }
+  .hero > :not(.hero-shots) {
+    grid-column: 1;
+  }
+  .hero-shots {
+    display: grid;
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-self: center;
+  }
+  .hero-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-shot);
+    background: var(--canvas);
+  }
+}
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.jump-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 16px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-button);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.jump-link::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.jump-link:hover {
+  border-color: var(--accent);
+  background: var(--card);
+}
+.jump-link:active {
+  transform: translateY(1px);
+}
+/* The hero comes in once, on load. Under reduced motion nothing moves and nothing stays hidden. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero > * {
+    animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .hero > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .hero > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .hero > :nth-child(5) {
+    animation-delay: 0.32s;
+  }
 }
 .eyebrow {
   color: var(--muted);
   font-weight: 600;
+}
+.hero .muted {
+  max-width: 36ch;
+  font-size: 18px;
 }
 .actions {
   display: flex;
@@ -141,21 +252,45 @@ a {
   gap: 20px;
   grid-template-columns: 1fr;
 }
-@media (min-width: 720px) {
-  .cards {
-    grid-template-columns: 1fr 1fr;
-  }
-}
 .card {
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding: 24px;
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-card);
   background: var(--card);
+  scroll-margin-top: 24px;
 }
 .card .actions {
   margin-top: auto;
+}
+/* An app is one wide block: its words on one side, its screens on the other, the same height on both. */
+.cards:not(.cards-3) > .card {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+}
+@media (min-width: 860px) {
+  .cards:not(.cards-3) > .card {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 48px;
+    padding: 40px;
+  }
+  .cards:not(.cards-3) > .card > .shots {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+  }
+  .cards:not(.cards-3) > .card > :not(.shots) {
+    grid-column: 1;
+  }
+  .cards:not(.cards-3) > .card > h3 {
+    font-size: 32px;
+    letter-spacing: -0.02em;
+  }
+  .cards:not(.cards-3) > .card > .actions {
+    align-self: end;
+  }
 }
 .lead {
   max-width: 60ch;
@@ -176,28 +311,95 @@ a {
   display: inline-block;
   align-self: flex-start;
   padding: 2px 10px;
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--hairline-strong);
   border-radius: 16px;
   color: var(--muted);
   font-size: 14px;
   font-weight: 600;
 }
+
+/* Each app's colour: a glow behind its screens and a dot in front of its name. */
+[data-app="nanoremote"] {
+  --accent: var(--accent-nanoremote);
+  --glow: rgba(87, 193, 255, 0.4);
+}
+[data-app="plopsy"] {
+  --accent: var(--accent-plopsy);
+  --glow: rgba(255, 197, 51, 0.34);
+}
+[data-app] h3::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 2px;
+}
 .shots {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
+  align-items: start;
+  padding: 36px 36px 28px;
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(90% 75% at 50% 50%, var(--glow), transparent 80%),
+    var(--canvas);
+}
+.shots {
+  overflow: hidden;
 }
 .shot {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-shot);
   background: var(--canvas);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* Hover answers the pointer: the screens grow a little inside their frame. */
+.shots:hover .shot {
+  transform: scale(1.02);
+}
+
+/* Buttons step on hover and press on click; a standalone link draws its underline. */
+.button {
+  transition: background-color 0.15s, transform 0.1s;
+}
+.button:hover {
+  background: #e8e8e8;
+}
+.button:active {
+  background: #d8d8d8;
+  transform: translateY(1px) scale(0.98);
+}
+.link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 12px) / 0 1px no-repeat;
+  transition: background-size 0.2s;
+}
+.link:hover,
+.link:focus-visible {
+  background-size: 100% 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot,
+  .button,
+  .link,
+  .jump-link {
+    transition: none;
+  }
+  .shots:hover .shot {
+    transform: none;
+  }
 }
 
 .footer {
   padding: 48px 0;
+  border-top: 1px solid var(--hairline);
   background: var(--dark);
   color: var(--on-dark);
 }

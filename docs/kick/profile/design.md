@@ -103,7 +103,20 @@ Chọn `/` cho English và `/vi/` cho Tiếng Việt, nút chuyển là một đ
 "mặc định nên là English"). Không tự đổi theo trình duyệt, để địa chỉ chia sẻ luôn ra cùng ngôn ngữ.
 Bỏ: tự nhận ngôn ngữ trình duyệt. Tốn thêm khoảng nửa ngày so với một ngôn ngữ (viết và rà hai bản).
 
-### Giao diện theo hệ thiết kế của Cal.com, lấy từ kho awesome-design-md (2026-12-07)
+### Giao diện nền tối theo Raycast, thay cho Cal.com (2026-12-07, vòng duyệt 1)
+Xem bản dựng sáng đầu tiên, Hien nhận xét "thiết kế đơn điệu quá" và nhờ chọn lại một thiết kế thiên về tối từ cùng kho.
+Chọn **Raycast**: một nền tối liền mạch (`#07080a`), mặt thẻ bậc thang `#0d0d0d` → `#121212`, viền mảnh `#242728`,
+nút chính trắng, chữ Inter (đã nhúng sẵn, bật `ss03`). Xem thêm Linear (tối nhưng tím lam là màu nhấn duy nhất, không hợp hai app
+có màu khác nhau), Resend và Supabase (nặng chất công cụ cho nhà phát triển).
+Điểm riêng của trang này, và là nơi duy nhất dùng màu: **mỗi app có một màu của riêng nó**, dùng sau ảnh chụp (một vầng sáng)
+và ở một chấm nhỏ trước tên: Nano Remote xanh lam `#57c1ff`, Plopsy vàng `#ffc533`. Hai màu này cũng loang rất nhạt ở đầu trang.
+Ảnh thứ hai trong mỗi thẻ đặt thấp hơn ảnh thứ nhất, để cặp ảnh đọc như hai bước. Không dùng màu nhấn cho chữ hay nút
+(luật của Raycast: màu chỉ nằm trong hình minh họa). Ảnh chia sẻ (`og.jpg`) vẽ lại theo nền tối.
+Giữ nguyên: nội dung, bố cục, hai ngôn ngữ, mọi quy tắc về chạm, chữ, quyền riêng tư. Tốn: viết lại CSS, thêm `data-app` cho thẻ,
+sửa ba bài kiểm tra, vẽ lại ảnh chia sẻ, khoảng nửa ngày. Bỏ: Cal.com sáng (xem dưới, giữ lại làm lịch sử).
+Kỹ năng thiết kế `design-taste-frontend` Hien nhắc chưa cài trên máy, nên dùng `frontend-design` có sẵn thay thế.
+
+### Giao diện theo hệ thiết kế của Cal.com, lấy từ kho awesome-design-md (2026-12-07, đã thay bằng Raycast ở trên)
 Hien nhờ chọn một thiết kế phù hợp từ kho `VoltAgent/awesome-design-md` (giấy phép MIT). Chọn Cal.com vì: nền trắng,
 nút đen, thẻ xám nhạt bo góc vừa, và đặc biệt là **hiện giao diện thật của sản phẩm ngay trong thẻ**, hợp với việc đặt
 ảnh chụp hai app vào thẻ. Chân trang tối đóng trang. Không có màu nhấn trên nút, nên không tranh với màu riêng của
@@ -122,7 +135,7 @@ sửa.
 - **Cảm giác muốn có:** gọn, thoáng, tin cậy, như tay một người làm đồ cẩn thận. **Không bao giờ có:** hộp xin đồng ý
   cookie, cửa sổ bật lên, chữ hứa hẹn quá mức ("tốt nhất", "số một"), thông tin cá nhân ngoài tên, email, GitHub và ảnh (nếu Hien muốn).
 - **Mặc định của thể loại:** trang giới thiệu nhà phát triển nền tối, chữ neon, hạt nhẹ chuyển động. Mặt đối lập: trang
-  văn bản trơ như hiện nay. Trang này đứng giữa: sáng, ít màu, để ảnh chụp app mang màu.
+  văn bản trơ như hiện nay. Trang này đứng giữa: nền tối gọn, không neon, để ảnh chụp app và màu riêng của từng app mang sức sống.
 
 ## Design rules
 
@@ -130,11 +143,11 @@ Hệ giá trị lấy từ Cal.com (kho awesome-design-md, MIT), chỉ lấy cá
 
 | Quy tắc | Lý do | Cách kiểm | Áp dụng cho |
 | --- | --- | --- | --- |
-| Nền trắng `#ffffff`, nút chính đen `#111111`, chữ `#111111` và `#374151`, chữ phụ `#4b5563` (đủ tương phản trên thẻ xám), đường kẻ `#e5e7eb`; chân trang `#101010` có chữ `#e5e7eb` và liên kết `#ffffff` | một màu nhấn duy nhất là ảnh app | bài kiểm tra đọc CSS, so màu và đo tương phản từng cặp chữ-nền | cả trang |
-| Thẻ app nền xám nhạt `#f5f5f5`, bo góc 12 px, ảnh chụp app đặt trong thẻ bo 16 px; không bo hơn 16 px | giữ cảm giác chuyên nghiệp, không như app tiêu dùng | xem bản dựng | thẻ app |
+| Nền tối liền mạch `#07080a`, mặt thẻ `#121212` và chân trang `#0d0d0d`, nút chính trắng `#ffffff`, chữ `#f4f4f6`, `#cdcdcd`, chữ phụ `#9c9c9d`, đường kẻ `#242728`; màu riêng mỗi app (Nano Remote `#57c1ff`, Plopsy `#ffc533`) chỉ nằm sau ảnh và trong chấm nhỏ, không dùng cho chữ hay nút | bài kiểm tra đọc CSS, so màu và đo tương phản từng cặp chữ-nền | cả trang |
+| Mỗi app là một khối rộng nền `#121212`, bo 12 px: chữ một bên, hai ảnh ngang hàng bên kia, trên vầng sáng màu của app; không nghiêng, không lệch, không bo hơn 16 px; từ 860 px màn đầu có hai ảnh app, dưới đó chỉ có chữ | cảm giác chuyên nghiệp; mỗi màn một việc | xem bản dựng ở 1440 và 390 px | thẻ app, màn đầu |
 | Nút bo 8 px, chữ đậm 600, chạm tối thiểu 44 × 44 px | chạm bằng ngón cái | bài kiểm tra kích thước | mọi nút và liên kết lớn |
 | Chữ Inter nhúng sẵn, tiêu đề 600 với chữ khít lại (−0,5 đến −2 px), thân 16 px trở lên, tiếng Việt có đủ dấu | đọc rõ trên điện thoại; không gọi dịch vụ phông ngoài | thử đoạn tiếng Việt; kiểm không có yêu cầu mạng bên ngoài | cả trang |
-| Chân trang tối `#101010` đóng trang; không có thẻ tối nào khác | nhịp sáng rồi tối | xem bản dựng | cả trang |
+| Màn đầu chiếm trọn màn hình (tên, nút liên hệ, hai liên kết nhảy tới app); mỗi mục sau dài một đến hai màn hình; phản hồi khi rê chuột (ảnh phóng 2%, nút đổi nền và nhún khi bấm, gạch chân vẽ ra); màn đầu hiện ra một lần khi tải, tắt hẳn khi người dùng chọn giảm chuyển động; chỉ dùng CSS, không script | trang tối liền mạch, có sức sống mà vẫn giữ lời hứa không script | bài kiểm tra đọc CSS; xem bản dựng | cả trang |
 | Khoảng cách giữa các khối 64 px trên điện thoại, 96 px trên màn rộng; không cuộn ngang ở 360 px | thoáng, đọc một tay | thử ở 360 px và 1280 px | cả trang |
 | Tương phản chữ ít nhất 4,5 : 1; có chữ thay thế cho ảnh; thứ tự Tab hợp lý | dễ đọc cho mọi người | bài kiểm tra tương phản, đọc bằng bàn phím | cả trang |
 | Trang chủ không có `<script>`, không cookie, không tải gì từ nơi khác (không `src=`, `<link href>` hay `url()` trỏ ra ngoài; liên kết `<a>` sang Google Play, GitHub, CCA-F thì được). Lời "không theo dõi ai" chỉ nói về trang chủ này, không nói về CCA-F | đúng lời hứa và không hứa quá | bài kiểm tra tự động trên hai tệp đã sinh | trang chủ |
@@ -145,5 +158,5 @@ Hệ giá trị lấy từ Cal.com (kho awesome-design-md, MIT), chỉ lấy cá
 
 **Thử cho hướng này:** (1) đổi tên "Cal.com" thành tên khác thì còn nhận ra Cal.com không? Chỉ lấy giá trị nên còn lại là trang
 trắng, nút đen, thẻ xám, ảnh app: vẫn là một trang gọn, không phải bản chép. (2) Mặc định của thể loại là nền tối neon;
-trang này tránh nó. (3) Dấu ấn riêng: ảnh chụp app thật nằm trong thẻ, tên và email của Hien. (4) Sai hình dạng nếu đưa
+trang này tối nhưng không neon: màu chỉ đến từ hai app. (3) Dấu ấn riêng: ảnh chụp app thật nằm trong thẻ, tên và email của Hien. (4) Sai hình dạng nếu đưa
 nhiều hơn hai app: thẻ cần lưới. (5) Khách khó nhất: người đọc tiếng Việt trên điện thoại cũ ở 360 px.

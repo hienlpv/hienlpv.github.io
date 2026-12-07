@@ -13,7 +13,7 @@ const withStatus = (content, app, status) => {
 };
 const esc = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // The card of one app, cut out of a page (the page writes "&" as "&amp;").
-const card = (html, name) => html.split("<article").find((part) => part.includes(esc(name))) ?? "";
+const card = (html, name) => html.split("<article").slice(1).find((part) => part.includes(esc(name))) ?? "";
 const decodeMail = (card) => {
   const href = card.match(/href="mailto:([^"]+)"/)?.[1].replace(/&amp;/g, "&") ?? "";
   const url = new URL(`mailto:${href}`);
@@ -40,6 +40,12 @@ test("pictures say their size, are described in the page's language and load laz
       const tag = m[0];
       assert.match(tag, /width="540"/);
       assert.match(tag, /height="1140"/);
+      // The two pictures on the first screen repeat the cards below: shown at once and hidden from screen readers.
+      if (tag.includes('class="hero-shot"')) {
+        assert.match(tag, /alt=""/);
+        assert.doesNotMatch(tag, /loading=/);
+        continue;
+      }
       assert.match(tag, /loading="lazy"/);
       assert.match(tag, /alt="[^"]{20,}"/);
     }

@@ -61,7 +61,7 @@ function renderCard(content, id, lang, up) {
   }
   const policy = app.privacy[lang];
   const note = policy.lang === lang ? "" : ` ${e(page.policy_note_other_language)}`;
-  return `<article class="card">
+  return `<article class="card" id="${id}" data-app="${id}">
 <h3>${e(app.name)}</h3>
 <p>${e(app.description[lang])}</p>
 <div class="shots">
@@ -96,7 +96,7 @@ ${list(content.privacy.site.bullets[lang])}
     const app = content.apps[id];
     const policy = app.privacy[lang];
     const note = policy.lang === lang ? "" : ` ${e(page.policy_note_other_language)}`;
-    blocks.push(`<article class="card">
+    blocks.push(`<article class="card" data-app="${id}">
 <h3>${e(app.name)}</h3>
 ${list(entry.bullets[lang])}
 <p class="muted">${e(page.privacy_dated)} ${e(formatDate(entry.updated, lang, page.months))}</p>
@@ -125,6 +125,14 @@ export function render(content, lang) {
   const apps = Object.keys(content.apps)
     .map((id) => renderCard(content, id, lang, up))
     .join("\n");
+  // The first screen shows the real thing: one screen of each app, the same two that the cards show again below.
+  // They repeat pictures that have their own alt text below, so here they are decorative.
+  const heroShot = (id, index) => {
+    const shot = content.shots[id][index];
+    const file = typeof shot.file === "string" ? shot.file : shot.file[lang];
+    return `<img class="hero-shot" src="${up}${file}" width="${shot.width}" height="${shot.height}" alt="">`;
+  };
+  const heroShots = [heroShot("nanoremote", 0), heroShot("plopsy", 1)].join("\n");
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -160,6 +168,14 @@ ${OUTPUTS.map((o) => `<link rel="alternate" hreflang="${o.lang}" href="${address
 <div class="actions">
 <a class="button" href="mailto:${e(content.site.email)}">${e(page.email_label)}</a>
 <a class="link" href="${e(content.site.github)}">${e(page.github_label)}</a>
+</div>
+<nav class="jump" aria-label="${e(page.apps_title)}">
+${Object.keys(content.apps)
+  .map((id) => `<a class="jump-link" href="#${id}" data-app="${id}">${e(content.apps[id].name)}</a>`)
+  .join("\n")}
+</nav>
+<div class="hero-shots" aria-hidden="true">
+${heroShots}
 </div>
 </div>
 </header>

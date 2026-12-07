@@ -27,16 +27,28 @@ const contrast = (a, b) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-test("the palette is the agreed one: white page, black actions, grey cards, a dark footer", () => {
+test("the palette is the agreed one: a dark page, white actions, surfaces that step up, one colour per app", () => {
   const t = tokens();
-  assert.equal(t.canvas, "#ffffff");
-  assert.equal(t["button-bg"], "#111111");
-  assert.equal(t.ink, "#111111");
-  assert.equal(t.body, "#374151");
-  assert.equal(t.muted, "#4b5563");
-  assert.equal(t.hairline, "#e5e7eb");
-  assert.equal(t.card, "#f5f5f5");
-  assert.equal(t.dark, "#101010");
+  assert.equal(t.canvas, "#07080a");
+  assert.equal(t.surface, "#0d0d0d");
+  assert.equal(t.card, "#121212");
+  assert.equal(t["button-bg"], "#ffffff");
+  assert.equal(t.ink, "#f4f4f6");
+  assert.equal(t.body, "#cdcdcd");
+  assert.equal(t.muted, "#9c9c9d");
+  assert.equal(t.hairline, "#242728");
+  assert.equal(t.dark, "#0d0d0d");
+  assert.equal(t["accent-nanoremote"], "#57c1ff");
+  assert.equal(t["accent-plopsy"], "#ffc533");
+});
+
+test("each app has its own colour, and no colour is used on text or buttons", () => {
+  for (const id of ["nanoremote", "plopsy"]) {
+    assert.match(css, new RegExp(`\\[data-app="${id}"\\]\\s*\\{[^}]*--accent:\\s*var\\(--accent-${id}\\)`), `${id} accent`);
+  }
+  assert.doesNotMatch(css, /(?<![-\w])color\s*:\s*var\(--accent/, "an accent colour is used as a text colour");
+  const rule = (selector) => css.match(new RegExp(`${selector.replace(".", "\\.")}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
+  assert.doesNotMatch(rule(".button"), /accent/);
 });
 
 test("every pair of text and background the page uses has a contrast of at least 4.5 : 1", () => {

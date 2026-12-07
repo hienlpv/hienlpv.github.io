@@ -25,7 +25,7 @@ test("each page has a Privacy section with a block for the site and one for each
     const s = section(render(content, lang));
     assert.ok(s, `${lang} has no privacy section`);
     assert.ok(s.includes(`<h2 class="band-title">${escape(content[lang].privacy_title)}</h2>`), `${lang} title`);
-    assert.equal((s.match(/<article class="card">/g) ?? []).length, 3, `${lang}: this site, Nano Remote, Plopsy`);
+    assert.equal((s.match(/<article class="card"/g) ?? []).length, 3, `${lang}: this site, Nano Remote, Plopsy`);
     for (const name of [content.privacy.site.title[lang], content.apps.nanoremote.name, content.apps.plopsy.name]) {
       assert.ok(s.includes(escape(name)), `${lang} names ${name}`);
     }
