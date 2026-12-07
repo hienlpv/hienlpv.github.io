@@ -1,0 +1,18 @@
+{
+  "site": {
+    "name": "Hiển Lê",
+    "handle": "hienlpv",
+    "email": "hienlpv@gmail.com",
+    "github": "https://github.com/hienlpv"
+  },
+  "en": {
+    "title": "Hiển Lê — Android apps and small projects",
+    "tagline": "Android apps and a few small projects.",
+    "switch_label": "Tiếng Việt"
+  },
+  "vi": {
+    "title": "Hiển Lê — Ứng dụng Android và các dự án nhỏ",
+    "tagline": "Ứng dụng Android và vài dự án nhỏ.",
+    "switch_label": "English"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "hienlpv-site",
+  "private": true,
+  "type": "module",
+  "description": "Writes the two pages of hienlpv.github.io (English and Vietnamese) from content.json. The pages are committed.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,20 @@
+# Trang giới thiệu cá nhân — log
+
+<!-- One dated line per agreement, change or skipped step, in the person's words: what was agreed or changed, and
+     why. -->
+
+- 2026-12-07: started.
+- 2026-12-07: brief agreed ("đúng"). Landing page for app users and exam learners, English by default with Vietnamese;
+  two app cards (Nano Remote: "Xin tham gia thử" by email; Plopsy: coming soon), CCA-F as a link only, short privacy
+  section, Hien's email shown. Decisions on the way: cards first, pages per app later; CCA-F attribution dropped in favour
+  of a plain link; screenshots from the phone. Open: job title shown or not; permission to copy the CCA-F page.
+- 2026-12-07: shape agreed ("ổn"). One content file plus a small script generating `/` (English, default) and `/vi/`;
+  look taken from the Cal.com system in awesome-design-md (values only, Inter self-hosted); planning docs stay in the
+  public repo ("A"); job title shown; email shown as plain text (already public). Reviewer found and we fixed: email
+  obfuscation contradicted "no script", assets must not live in `nanoremote/` or `plopsy/` (overwritten on sync),
+  contrast of secondary text, CRLF vs LF in the freshness test. Not yet built: no mock of the look has been seen by Hien.
+- 2026-12-07: plan agreed ("tiến hành đi"): 11 tasks, about 6.6–11–19.5 days, least sure about Hien's review of the first
+  build. Hien's change at agreement: the web trial of Plopsy (static web export under `/plopsy/play/`, source in the Plopsy
+  repo's `site/`) is added as the last task, after the personal page is live. Single-threaded Godot web export needs no
+  special headers on Pages; smoothness on iPhone and audio are unknown until tried.
+- 2026-12-07: base done: script writes / (English) and /vi/ (Vietnamese) from site-src/content.json; 9 tests, one of them goes red when the content changes without a rebuild; other folders untouched.
