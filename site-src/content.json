@@ -4,7 +4,17 @@
     "handle": "hienlpv",
     "email": "hienlpv@gmail.com",
     "github": "https://github.com/hienlpv",
-    "job": "FE Developer"
+    "job": "FE Developer",
+    "join_mail": {
+      "subject": {
+        "en": "Request to join the Nano Remote test",
+        "vi": "Xin tham gia thử Nano Remote"
+      },
+      "body": {
+        "en": "Hi Hiển,\n\nI'd like to join the Nano Remote test.\n\nThe email of my Google account (the one I use on Google Play):\n",
+        "vi": "Chào Hiển,\n\nMình muốn tham gia thử Nano Remote.\n\nEmail tài khoản Google mình dùng trên Google Play:\n"
+      }
+    }
   },
   "apps": {
     "nanoremote": {
@@ -12,6 +22,13 @@
       "description": {
         "en": "Turn your phone into a remote for Android TV and Google TV: a directional pad, volume, power, voice and the apps you open most.",
         "vi": "Biến điện thoại thành điều khiển cho Android TV và Google TV: vòng điều hướng, âm lượng, nguồn, giọng nói và các ứng dụng bạn hay mở."
+      },
+      "status": "request-join",
+      "join_url": "https://play.google.com/apps/testing/com.hienlpv.nanoremote",
+      "store_url": null,
+      "privacy": {
+        "en": { "path": "nanoremote/privacy/", "lang": "en" },
+        "vi": { "path": "nanoremote/privacy/vi/", "lang": "vi" }
       }
     },
     "plopsy": {
@@ -19,6 +36,13 @@
       "description": {
         "en": "A cosy drop-and-merge puzzle: drop animals into the box, match two of a kind and watch them grow up to the Pig.",
         "vi": "Trò xếp hình êm dịu: thả các con vật vào hộp, ghép hai con giống nhau và nhìn chúng lớn dần tới chú Heo."
+      },
+      "status": "coming-soon",
+      "join_url": null,
+      "store_url": null,
+      "privacy": {
+        "en": { "path": "plopsy/privacy/", "lang": "en" },
+        "vi": { "path": "plopsy/privacy/", "lang": "en" }
       }
     }
   },
@@ -78,6 +102,14 @@
     "email_label": "Email me",
     "github_label": "GitHub",
     "apps_title": "Apps",
+    "status_coming_soon": "Coming soon",
+    "button_request_join": "Request to join the test",
+    "button_join": "Join the test",
+    "button_get": "Get it on Google Play",
+    "request_hint": "Or write to",
+    "request_hint_after": "using the email of your Google account.",
+    "privacy_link": "Privacy policy",
+    "policy_note_other_language": "(English)",
     "footer": "© 2026 Hiển Lê"
   },
   "vi": {
@@ -88,6 +120,14 @@
     "email_label": "Gửi email",
     "github_label": "GitHub",
     "apps_title": "Ứng dụng",
+    "status_coming_soon": "Sắp ra mắt",
+    "button_request_join": "Xin tham gia thử",
+    "button_join": "Tham gia thử",
+    "button_get": "Tải trên Google Play",
+    "request_hint": "Hoặc viết thư tới",
+    "request_hint_after": "bằng email của tài khoản Google bạn dùng.",
+    "privacy_link": "Chính sách quyền riêng tư",
+    "policy_note_other_language": "(tiếng Anh)",
     "footer": "© 2026 Hiển Lê"
   }
 }

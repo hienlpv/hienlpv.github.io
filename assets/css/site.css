@@ -98,6 +98,10 @@ a {
   min-width: var(--tap);
   font-weight: 600;
 }
+/* A link inside a sentence stays in the line of text. */
+.inline {
+  font-weight: 600;
+}
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;

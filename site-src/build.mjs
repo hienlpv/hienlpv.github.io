@@ -20,6 +20,55 @@ export function loadContent() {
 const escapeHtml = (text) =>
   String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+// How an app is shown. Change `status` in content.json (one place) and both pages follow.
+//   coming-soon  a label, no button          request-join  a mail link asking to be added to the test
+//   join         the Google Play test link   get-it        the Google Play store page
+export const STATUSES = ["coming-soon", "request-join", "join", "get-it"];
+
+function renderCard(content, id, lang, up) {
+  const app = content.apps[id];
+  const page = content[lang];
+  const e = escapeHtml;
+  if (!STATUSES.includes(app.status)) {
+    throw new Error(`Unknown status "${app.status}" for ${app.name}: expected one of ${STATUSES.join(", ")}`);
+  }
+  const shots = content.shots[id]
+    .map((shot) => {
+      const file = typeof shot.file === "string" ? shot.file : shot.file[lang];
+      return `<img class="shot" src="${up}${file}" width="${shot.width}" height="${shot.height}" alt="${e(shot.alt[lang])}" loading="lazy">`;
+    })
+    .join("\n");
+  const email = content.site.email;
+  let actions = "";
+  if (app.status === "coming-soon") {
+    actions = `<p class="status">${e(page.status_coming_soon)}</p>`;
+  } else if (app.status === "request-join") {
+    const mail = content.site.join_mail;
+    const href = `mailto:${email}?subject=${encodeURIComponent(mail.subject[lang])}&body=${encodeURIComponent(mail.body[lang])}`;
+    actions = `<a class="button" href="${e(href)}">${e(page.button_request_join)}</a>
+<p class="muted">${e(page.request_hint)} <a class="inline" href="mailto:${e(email)}">${e(email)}</a> ${e(page.request_hint_after)}</p>`;
+  } else if (app.status === "join") {
+    if (!app.join_url) throw new Error(`${app.name} is set to "join" but has no join_url`);
+    actions = `<a class="button" href="${e(app.join_url)}">${e(page.button_join)}</a>`;
+  } else {
+    if (!app.store_url) throw new Error(`${app.name} is set to "get-it" but has no store_url`);
+    actions = `<a class="button" href="${e(app.store_url)}">${e(page.button_get)}</a>`;
+  }
+  const policy = app.privacy[lang];
+  const note = policy.lang === lang ? "" : ` ${e(page.policy_note_other_language)}`;
+  return `<article class="card">
+<h3>${e(app.name)}</h3>
+<p>${e(app.description[lang])}</p>
+<div class="shots">
+${shots}
+</div>
+<div class="actions">
+${actions}
+</div>
+<p><a class="link privacy" href="${up}${policy.path}">${e(page.privacy_link)}${note}</a></p>
+</article>`;
+}
+
 export function render(content, lang) {
   const page = content[lang];
   if (!OUTPUTS.some((o) => o.lang === lang) || !page) {
@@ -30,13 +79,8 @@ export function render(content, lang) {
   // Paths are relative so the pages also open from a folder on disk; a page one folder down climbs out first.
   const up = "../".repeat(here.file.split("/").length - 1);
   const e = escapeHtml;
-  const apps = Object.entries(content.apps)
-    .map(
-      ([, app]) => `<article class="card">
-<h3>${e(app.name)}</h3>
-<p>${e(app.description[lang])}</p>
-</article>`,
-    )
+  const apps = Object.keys(content.apps)
+    .map((id) => renderCard(content, id, lang, up))
     .join("\n");
   return `<!doctype html>
 <html lang="${lang}">
