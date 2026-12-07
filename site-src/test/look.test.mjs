@@ -110,8 +110,11 @@ test("each page has no script, no cookie code and nothing that loads from anothe
     assert.doesNotMatch(html, /<script/i, `${lang} has a script`);
     assert.doesNotMatch(html, /document\.cookie/i);
     // Links to other places (<a>) are fine; anything the browser fetches by itself is not.
-    for (const m of html.matchAll(/<(?:link|img|source|iframe|video|audio|embed|object)\b[^>]*\b(?:href|src|srcset|data)\s*=\s*"([^"]+)"/gi)) {
-      assert.ok(!/^(https?:)?\/\//.test(m[1]), `${lang} loads ${m[1]} from another site`);
+    // `canonical` and `alternate` links only say where a page lives; the browser does not fetch them.
+    for (const m of html.matchAll(/<(?:link|img|source|iframe|video|audio|embed|object)\b[^>]*>/gi)) {
+      if (/\brel="(?:canonical|alternate)"/.test(m[0])) continue;
+      const url = m[0].match(/\b(?:href|src|srcset|data)\s*=\s*"([^"]+)"/)?.[1];
+      assert.ok(!url || !/^(https?:)?\/\//.test(url), `${lang} loads ${url} from another site`);
     }
     assert.doesNotMatch(html, /url\(\s*["']?(https?:)?\/\//i, `${lang} has an inline url() to another site`);
   }

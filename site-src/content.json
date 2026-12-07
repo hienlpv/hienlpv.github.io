@@ -153,6 +153,9 @@
   },
   "en": {
     "title": "Hiển Lê — Android apps and small projects",
+    "description": "Hiển Lê builds Android apps: Nano Remote, a remote for Android TV, and Plopsy, a cosy drop-and-merge game. Privacy summaries and a CCA-F study link.",
+    "og_image_alt": "Hiển Lê, Android apps and small projects, with screens of Nano Remote and Plopsy.",
+    "more_cca": "CCA-F exam prep",
     "tagline": "I build Android apps and a few small projects.",
     "switch_label": "Tiếng Việt",
     "switch_title": "Đọc bằng tiếng Việt",
@@ -176,6 +179,9 @@
   },
   "vi": {
     "title": "Hiển Lê — Ứng dụng Android và các dự án nhỏ",
+    "description": "Hiển Lê làm ứng dụng Android: Nano Remote, điều khiển cho Android TV, và Plopsy, trò xếp hình êm dịu. Có tóm tắt quyền riêng tư và liên kết ôn thi CCA-F.",
+    "og_image_alt": "Hiển Lê, ứng dụng Android và các dự án nhỏ, cùng màn hình của Nano Remote và Plopsy.",
+    "more_cca": "CCA-F exam prep",
     "tagline": "Mình làm ứng dụng Android và vài dự án nhỏ.",
     "switch_label": "English",
     "switch_title": "Read in English",

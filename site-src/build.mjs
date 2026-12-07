@@ -8,6 +8,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = join(HERE, "..");
 
+export const ORIGIN = "https://hienlpv.github.io";
+// The public address of an output file: index.html is "/", vi/index.html is "/vi/".
+const addressOf = (file) => `${ORIGIN}/${file.replace(/index\.html$/, "")}`;
+const LOCALES = { en: "en_US", vi: "vi_VN" };
+
 export const OUTPUTS = [
   { file: "index.html", lang: "en" },
   { file: "vi/index.html", lang: "vi" },
@@ -126,6 +131,22 @@ export function render(content, lang) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(page.title)}</title>
+<meta name="description" content="${e(page.description)}">
+<link rel="canonical" href="${addressOf(here.file)}">
+${OUTPUTS.map((o) => `<link rel="alternate" hreflang="${o.lang}" href="${addressOf(o.file)}">`).join("\n")}
+<link rel="alternate" hreflang="x-default" href="${addressOf(OUTPUTS[0].file)}">
+<link rel="icon" href="${up}assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${e(page.title)}">
+<meta property="og:description" content="${e(page.description)}">
+<meta property="og:url" content="${addressOf(here.file)}">
+<meta property="og:locale" content="${LOCALES[lang]}">
+<meta property="og:locale:alternate" content="${LOCALES[other.lang]}">
+<meta property="og:image" content="${ORIGIN}/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${e(page.og_image_alt)}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="${up}assets/css/fonts.css">
 <link rel="stylesheet" href="${up}assets/css/site.css">
 </head>
@@ -150,6 +171,7 @@ ${apps}
 </div>
 </section>
 ${renderPrivacy(content, lang, up)}
+<p class="wrap more"><a class="link" href="${up}cca-f/">${e(page.more_cca)}</a></p>
 </main>
 <footer class="footer">
 <div class="wrap row">
